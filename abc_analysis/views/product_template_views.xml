@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ─── Product Form: ABC Analysis Tab ─── -->
+    <record id="product_template_form_view_abc" model="ir.ui.view">
+        <field name="name">product.template.form.abc</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="ABC Analysis" name="abc_analysis">
+                    <div class="alert alert-light" role="alert"
+                         invisible="not abc_last_matrix">
+                        <strong>Last analysis:</strong>
+                        <field name="abc_last_analysis_id" readonly="1" class="oe_inline"/>
+                        <span invisible="not abc_last_analysis_date">
+                            · as of <field name="abc_last_analysis_date" readonly="1" class="oe_inline"/>
+                        </span>
+                    </div>
+                    <div class="alert alert-warning" role="alert"
+                         invisible="abc_last_matrix">
+                        Bu mahsulot ҳали ABC таҳлилдан ўтмаган. / This product has not been included in any ABC analysis yet.
+                    </div>
+
+                    <group invisible="not abc_last_matrix">
+                        <group string="Classification">
+                            <field name="abc_last_matrix" string="Matrix (Kod)" readonly="1"/>
+                            <field name="abc_last_label" string="Nomlanishi" readonly="1"/>
+                            <label for="abc_last_revenue_class" string="Classes"/>
+                            <div>
+                                <field name="abc_last_revenue_class" readonly="1" widget="badge"
+                                       decoration-success="abc_last_revenue_class == 'A'"
+                                       decoration-warning="abc_last_revenue_class == 'B'"
+                                       decoration-danger="abc_last_revenue_class == 'C'"
+                                       class="oe_inline"/>
+                                Revenue ·
+                                <field name="abc_last_profit_class" readonly="1" widget="badge"
+                                       decoration-success="abc_last_profit_class == 'A'"
+                                       decoration-warning="abc_last_profit_class == 'B'"
+                                       decoration-danger="abc_last_profit_class == 'C'"
+                                       class="oe_inline"/>
+                                Profit ·
+                                <field name="abc_last_qty_class" readonly="1" widget="badge"
+                                       decoration-success="abc_last_qty_class == 'A'"
+                                       decoration-warning="abc_last_qty_class == 'B'"
+                                       decoration-danger="abc_last_qty_class == 'C'"
+                                       class="oe_inline"/>
+                                Quantity
+                            </div>
+                        </group>
+                        <group string="Responsible">
+                            <field name="abc_last_department" string="Mas'ul bo'lim" readonly="1"/>
+                            <field name="abc_last_analysis_date" string="Analysis Period End" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <group string="Ma'no" invisible="not abc_last_meaning">
+                        <field name="abc_last_meaning" nolabel="1" readonly="1" widget="text"/>
+                    </group>
+
+                    <group string="Aniq tavsiyalar" invisible="not abc_last_actions">
+                        <field name="abc_last_actions" nolabel="1" readonly="1" widget="text"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Add ABC matrix column to the default product list -->
+    <record id="product_template_list_view_abc" model="ir.ui.view">
+        <field name="name">product.template.list.abc</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='list_price']" position="after">
+                <field name="abc_last_matrix" string="ABC" optional="hide"/>
+                <field name="abc_last_label" string="ABC Label" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Dedicated list view for the "Products by Class" action -->
+    <record id="product_template_abc_list_view" model="ir.ui.view">
+        <field name="name">product.template.abc.list</field>
+        <field name="model">product.template</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="Products by ABC Class"
+                  decoration-success="abc_last_revenue_class == 'A'"
+                  decoration-warning="abc_last_revenue_class == 'B'"
+                  decoration-danger="abc_last_revenue_class == 'C'"
+                  create="0" edit="0">
+                <field name="default_code" string="Ref" optional="show"/>
+                <field name="name" string="Product"/>
+                <field name="categ_id" string="Category" optional="show"/>
+                <field name="abc_last_matrix" string="Kod"/>
+                <field name="abc_last_label" string="Nomlanishi"/>
+                <field name="abc_last_revenue_class" string="Rev" widget="badge"
+                       decoration-success="abc_last_revenue_class == 'A'"
+                       decoration-warning="abc_last_revenue_class == 'B'"
+                       decoration-danger="abc_last_revenue_class == 'C'"/>
+                <field name="abc_last_profit_class" string="Profit" widget="badge"
+                       decoration-success="abc_last_profit_class == 'A'"
+                       decoration-warning="abc_last_profit_class == 'B'"
+                       decoration-danger="abc_last_profit_class == 'C'"/>
+                <field name="abc_last_qty_class" string="Qty" widget="badge"
+                       decoration-success="abc_last_qty_class == 'A'"
+                       decoration-warning="abc_last_qty_class == 'B'"
+                       decoration-danger="abc_last_qty_class == 'C'"/>
+                <field name="abc_last_department" string="Mas'ul bo'lim" optional="show"/>
+                <field name="abc_last_analysis_date" string="Analysis Date" optional="show"/>
+                <field name="abc_last_analysis_id" string="Analysis" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Wire the dedicated list view into the "Products by Class" action -->
+    <record id="action_abc_products_view_list" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="product_template_abc_list_view"/>
+        <field name="act_window_id" ref="abc_analysis.action_abc_analysis_lines"/>
+    </record>
+
+    <!-- Add ABC filter to product search (safely - use existing Group By) -->
+    <record id="product_template_search_view_abc" model="ir.ui.view">
+        <field name="name">product.template.search.abc</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <!-- Add ABC filters before the Group By section -->
+            <xpath expr="//search/filter[@name='inactive']" position="after">
+                <separator/>
+                <filter string="ABC Star (AAA)" name="abc_star"
+                        domain="[('abc_last_matrix', '=', 'AAA')]"/>
+                <filter string="ABC Dead Stock (CCC)" name="abc_dead"
+                        domain="[('abc_last_matrix', '=', 'CCC')]"/>
+                <filter string="Revenue A" name="abc_rev_a"
+                        domain="[('abc_last_revenue_class', '=', 'A')]"/>
+                <filter string="Profit A" name="abc_profit_a"
+                        domain="[('abc_last_profit_class', '=', 'A')]"/>
+                <filter string="Not analyzed yet" name="abc_not_analyzed"
+                        domain="[('abc_last_matrix', '=', False)]"/>
+            </xpath>
+            <!-- Add ABC grouping to the existing Group By.
+                 Odoo 19 renamed the product category group-by filter
+                 from "categ_id" to "group_by_categ_id". -->
+            <xpath expr="//search/group/filter[@name='group_by_categ_id']" position="after">
+                <filter string="ABC Matrix" name="group_abc_matrix"
+                        context="{'group_by': 'abc_last_matrix'}"/>
+                <filter string="ABC Revenue Class" name="group_abc_rev"
+                        context="{'group_by': 'abc_last_revenue_class'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Add ABC badge to product kanban card -->
+    <record id="product_template_kanban_view_abc" model="ir.ui.view">
+        <field name="name">product.template.kanban.abc</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_kanban_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="inside">
+                <field name="abc_last_matrix"/>
+                <field name="abc_last_revenue_class"/>
+            </xpath>
+            <xpath expr="//field[@name='product_properties']" position="before">
+                <div t-if="record.abc_last_matrix.raw_value" class="mt-1">
+                    <span t-if="record.abc_last_revenue_class.raw_value == 'A'"
+                          class="badge text-bg-success">
+                        ABC: <t t-out="record.abc_last_matrix.value"/>
+                    </span>
+                    <span t-elif="record.abc_last_revenue_class.raw_value == 'B'"
+                          class="badge text-bg-warning">
+                        ABC: <t t-out="record.abc_last_matrix.value"/>
+                    </span>
+                    <span t-elif="record.abc_last_revenue_class.raw_value == 'C'"
+                          class="badge text-bg-danger">
+                        ABC: <t t-out="record.abc_last_matrix.value"/>
+                    </span>
+                    <span t-else=""
+                          class="badge text-bg-secondary">
+                        ABC: <t t-out="record.abc_last_matrix.value"/>
+                    </span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

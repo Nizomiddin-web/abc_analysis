@@ -1,0 +1,262 @@
+/* =========================================================
+   ABC Analysis — Excel-like styling for dashboards & grids
+   ========================================================= */
+
+/* ─── Dashboard KPI boxes ───────────────────────────────── */
+.o_abc_dashboard {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 16px 0 20px;
+}
+
+.o_abc_stat_box {
+    flex: 1;
+    min-width: 160px;
+    padding: 16px 20px;
+    border-radius: 8px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: transform 0.15s;
+}
+.o_abc_stat_box:hover {
+    transform: translateY(-2px);
+}
+
+/* Class-based backgrounds */
+.o_abc_class_a     { background: linear-gradient(135deg, #1a7340, #28a745); }
+.o_abc_class_b     { background: linear-gradient(135deg, #b8860b, #ffc107); color: #333; }
+.o_abc_class_c     { background: linear-gradient(135deg, #a71d2a, #dc3545); }
+.o_abc_class_total { background: linear-gradient(135deg, #1d4e89, #007bff); }
+.o_abc_revenue     { background: linear-gradient(135deg, #0b5394, #3d85c6); }
+.o_abc_profit      { background: linear-gradient(135deg, #134f1f, #38761d); }
+.o_abc_products    { background: linear-gradient(135deg, #6b3fa0, #9966cc); }
+.o_abc_pareto      { background: linear-gradient(135deg, #b45f06, #e69138); }
+
+.o_abc_stat_label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+.o_abc_stat_count {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 4px 0;
+}
+.o_abc_stat_revenue {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+/* Category-tab summary (slimmer boxes) */
+.o_abc_cat_summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0 16px;
+}
+.o_abc_cat_summary .o_abc_stat_box {
+    padding: 10px 14px;
+    min-width: 180px;
+}
+.o_abc_cat_summary .o_abc_stat_count {
+    font-size: 18px;
+}
+
+/* ─── Draft-mode setup card + quick-period presets ───────── */
+.o_abc_setup { margin: 10px 0 14px; }
+
+.o_abc_presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    padding: 10px 14px;
+    background: #f8f9fa;
+    border: 1px solid #e6e6e6;
+    border-radius: 8px;
+    margin-bottom: 6px;
+}
+.o_abc_preset_label {
+    font-weight: 700;
+    color: #1f3864;
+    margin-right: 6px;
+    font-size: 13px;
+}
+.o_abc_presets .btn { min-width: 110px; }
+
+.o_abc_run_cta {
+    text-align: center;
+    margin: 18px 0 8px;
+    padding: 18px;
+    background: linear-gradient(135deg, #f1f7ff, #ffffff);
+    border: 1px dashed #c3d8f0;
+    border-radius: 10px;
+}
+.o_abc_run_cta .btn-lg {
+    padding: 10px 32px;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(13, 110, 253, 0.25);
+}
+.o_abc_run_hint {
+    color: #5c6b7a;
+    font-size: 12px;
+    margin-top: 10px;
+}
+.o_abc_run_hint .fa {
+    margin-right: 4px;
+    color: #0d6efd;
+}
+
+/* ─── Help / explanation panels ─────────────────────────── */
+.o_abc_help {
+    font-size: 12.5px;
+    line-height: 1.5;
+    padding: 10px 14px;
+    margin: 8px 0 12px;
+    border-radius: 6px;
+}
+.o_abc_help code {
+    background: rgba(0, 0, 0, 0.06);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-weight: 600;
+}
+
+/* ─── Matrix legend (Matrix · Actions tab) ──────────────── */
+.o_abc_matrix_legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 4px 18px;
+    margin: 8px 0;
+    font-size: 12px;
+}
+.o_abc_matrix_legend > div { padding: 3px 0; }
+.o_abc_matrix_legend .badge {
+    min-width: 42px;
+    margin-right: 4px;
+    font-family: "Consolas", monospace;
+    font-weight: 700;
+}
+
+/* ─── Tab underline per category ────────────────────────── */
+.o_abc_tab_cat1   .nav-link { border-bottom: 3px solid #0b5394 !important; }
+.o_abc_tab_cat2   .nav-link { border-bottom: 3px solid #38761d !important; }
+.o_abc_tab_cat3   .nav-link { border-bottom: 3px solid #9966cc !important; }
+.o_abc_tab_matrix .nav-link { border-bottom: 3px solid #b45f06 !important; }
+
+/* ─── Excel-like grid ───────────────────────────────────── */
+.o_abc_grid .o_data_row {
+    font-size: 12.5px;
+    font-family: "Calibri", "Arial", sans-serif;
+    height: 34px;
+    max-height: 34px;
+    cursor: pointer;
+}
+.o_abc_grid .o_data_row > td {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 260px;
+    vertical-align: middle !important;
+    border-right: 1px solid #e0e0e0 !important;
+    border-bottom: 1px solid #e0e0e0 !important;
+}
+.o_abc_grid .o_data_row:hover {
+    box-shadow: inset 3px 0 0 #0d6efd;
+}
+.o_abc_grid_compact .o_data_row {
+    height: 30px;
+    max-height: 30px;
+}
+
+/* Zebra striping + class-based row tint */
+.o_abc_grid tbody tr:nth-child(even) {
+    background-color: #f9f9f9 !important;
+}
+.o_abc_grid .o_data_row.text-success {
+    background-color: #e8f5e9 !important;
+    color: #1a6b32 !important;
+    font-weight: 600;
+}
+.o_abc_grid .o_data_row.text-success:hover { background-color: #c8e6c9 !important; }
+.o_abc_grid .o_data_row.text-warning {
+    background-color: #fff8e1 !important;
+    color: #7a5800 !important;
+    font-weight: 600;
+}
+.o_abc_grid .o_data_row.text-warning:hover { background-color: #ffecb3 !important; }
+.o_abc_grid .o_data_row.text-danger {
+    background-color: #fce4ec !important;
+    color: #8b0000 !important;
+}
+.o_abc_grid .o_data_row.text-danger:hover { background-color: #f8bbd9 !important; }
+
+/* Header row */
+.o_abc_grid thead th {
+    background-color: #d9e1f2 !important;
+    color: #1f3864 !important;
+    font-weight: 700 !important;
+    font-size: 12px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    border: 1px solid #bfbfbf !important;
+    padding: 6px 8px !important;
+}
+
+/* First column (rank/#) — Excel row-number feel */
+.o_abc_grid td:first-child {
+    font-weight: 700;
+    color: #555;
+    background-color: #f3f3f3 !important;
+    text-align: center;
+    border-right: 2px solid #bfbfbf !important;
+}
+
+/* Numeric column alignment */
+.o_abc_grid td.o_field_widget.o_field_float,
+.o_abc_grid td.o_field_widget.o_field_monetary,
+.o_abc_grid td.o_field_widget.o_field_integer {
+    text-align: right;
+}
+
+/* Columns that shouldn't be ellipsis-truncated */
+.o_abc_grid .o_data_row td[name="rank"],
+.o_abc_grid .o_data_row td[name="margin_rank"],
+.o_abc_grid .o_data_row td[name="qty_rank"],
+.o_abc_grid .o_data_row td[name="abc_class"],
+.o_abc_grid .o_data_row td[name="margin_abc_class"],
+.o_abc_grid .o_data_row td[name="qty_abc_class"] {
+    max-width: none;
+}
+.o_abc_grid .o_data_row td[name="product_id"],
+.o_abc_grid .o_data_row td[name="categ_id"] {
+    max-width: 220px;
+}
+
+/* Badges */
+.o_abc_grid .badge.bg-success { background-color: #28a745 !important; font-size: 11px; font-weight: 700; }
+.o_abc_grid .badge.bg-warning { background-color: #ffc107 !important; color: #333 !important; font-size: 11px; font-weight: 700; }
+.o_abc_grid .badge.bg-danger  { background-color: #dc3545 !important; font-size: 11px; font-weight: 700; }
+
+/* Frozen-table border feel */
+.o_abc_grid .o_list_table {
+    border-collapse: collapse;
+    border: 2px solid #bfbfbf;
+}
+
+/* Excel-style export button */
+.o_form_buttons_view .btn-success {
+    background-color: #217346;
+    border-color: #1a5c38;
+    color: #fff;
+}
+.o_form_buttons_view .btn-success:hover {
+    background-color: #1a5c38;
+}

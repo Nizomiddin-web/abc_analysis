@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Root Menu -->
+    <menuitem id="menu_abc_analysis_root"
+              name="ABC Analysis"
+              sequence="90"
+              web_icon="abc_analysis,static/src/img/icon.png"/>
+
+    <!-- Ad-hoc analyses -->
+    <menuitem id="menu_abc_analysis_list"
+              name="All Analyses"
+              parent="menu_abc_analysis_root"
+              action="abc_analysis.action_abc_analysis"
+              sequence="10"/>
+
+    <menuitem id="menu_abc_analysis_new"
+              name="New Analysis"
+              parent="menu_abc_analysis_root"
+              action="abc_analysis.action_abc_analysis_new"
+              sequence="20"/>
+
+    <menuitem id="menu_abc_analysis_lines"
+              name="Products by Class"
+              parent="menu_abc_analysis_root"
+              action="abc_analysis.action_abc_analysis_lines"
+              sequence="30"/>
+
+    <!-- Monthly reports -->
+    <menuitem id="menu_abc_monthly_reports"
+              name="Monthly Reports"
+              parent="menu_abc_analysis_root"
+              action="abc_analysis.action_abc_monthly_reports"
+              sequence="41"/>
+
+    <menuitem id="menu_abc_monthly_settings"
+              name="Monthly Report Settings"
+              parent="menu_abc_analysis_root"
+              action="abc_analysis.action_abc_monthly_settings"
+              sequence="50"
+              groups="base.group_system"/>
+</odoo>

@@ -1,0 +1,1628 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* abc_analysis
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-04-21 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Uzbek (uz)\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+
+#. module: abc_analysis
+#: model:ir.module.module,shortdesc:base.module_abc_analysis
+msgid "ABC Product Analysis"
+msgstr "ABC Маҳсулот таҳлили"
+
+#. module: abc_analysis
+#: model:ir.actions.act_window,name:abc_analysis.action_abc_analysis
+#: model:ir.model,name:abc_analysis.model_abc_analysis
+#: model:ir.ui.menu,name:abc_analysis.menu_abc_analysis_root
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "ABC Analysis"
+msgstr "ABC Таҳлил"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_list_view
+msgid "ABC Analyses"
+msgstr "ABC Таҳлиллар"
+
+#. module: abc_analysis
+#: model:ir.model,name:abc_analysis.model_abc_analysis_line
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "ABC Analysis Lines"
+msgstr "ABC Таҳлил қаторлари"
+
+#. module: abc_analysis
+#: model:ir.actions.act_window,name:abc_analysis.action_abc_analysis_new
+msgid "New ABC Analysis"
+msgstr "Янги ABC таҳлил"
+
+#. module: abc_analysis
+#: model:ir.ui.menu,name:abc_analysis.menu_abc_analysis_new
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_list_view
+msgid "New Analysis"
+msgstr "Янги таҳлил"
+
+#. module: abc_analysis
+#: model:ir.ui.menu,name:abc_analysis.menu_abc_analysis_list
+msgid "All Analyses"
+msgstr "Барча таҳлиллар"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_search_view
+msgid "My Analyses"
+msgstr "Менинг таҳлилларим"
+
+#. module: abc_analysis
+#: model:ir.actions.act_window,name:abc_analysis.action_abc_analysis_lines
+#: model:ir.ui.menu,name:abc_analysis.menu_abc_analysis_lines
+msgid "Products by Class"
+msgstr "Маҳсулотлар класс бўйича"
+
+#. module: abc_analysis
+#: model:ir.actions.act_window,name:abc_analysis.action_abc_monthly_reports
+#: model:ir.ui.menu,name:abc_analysis.menu_abc_monthly_reports
+msgid "Monthly Reports"
+msgstr "Ойлик ҳисоботлар"
+
+#. module: abc_analysis
+#: model:ir.actions.act_window,name:abc_analysis.action_abc_monthly_settings
+#: model:ir.ui.menu,name:abc_analysis.menu_abc_monthly_settings
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_settings_form_view
+msgid "Monthly Report Settings"
+msgstr "Ойлик ҳисобот созламалари"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_search_view
+msgid "Search ABC Analyses"
+msgstr "ABC таҳлилларни қидириш"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Search Lines"
+msgstr "Қаторларни қидириш"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_search_view
+msgid "Search Monthly Reports"
+msgstr "Ойлик ҳисоботларни қидириш"
+
+# ─── Buttons / actions ─────────────────────────
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Recompute"
+msgstr "Қайта ҳисоблаш"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Run Analysis"
+msgstr "Таҳлилни ишга тушириш"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "▶  Run Analysis"
+msgstr "▶  Таҳлилни ишга тушириш"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "Export to Excel"
+msgstr "Excel'га экспорт"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "Export Excel"
+msgstr "Excel'га экспорт"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "Excel"
+msgstr "Excel"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "Generate"
+msgstr "Яратиш"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "Generate Report"
+msgstr "Ҳисобот яратиш"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "Re-Generate"
+msgstr "Қайта яратиш"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "View Full Analysis"
+msgstr "Тўлиқ таҳлилни кўриш"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_settings_form_view
+msgid "Save Settings"
+msgstr "Созламаларни сақлаш"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Reset"
+msgstr "Тиклаш"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_settings_form_view
+msgid "Cancel"
+msgstr "Бекор қилиш"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Star (AAA)"
+msgstr "Юлдуз (AAA)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Dead Stock (CCC)"
+msgstr "Ўлик захира (CCC)"
+
+#. module: abc_analysis
+#: code:addons/abc_analysis/models/abc_analysis.py:0
+msgid "Star Products (AAA)"
+msgstr "Юлдуз маҳсулотлари (AAA)"
+
+#. module: abc_analysis
+#: code:addons/abc_analysis/models/abc_analysis.py:0
+msgid "Dead Stock Candidates (CCC)"
+msgstr "Ўлик захира номзодлари (CCC)"
+
+# ─── Quick period presets ──────────────────────
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Quick Period:"
+msgstr "Тез давр:"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "This Month"
+msgstr "Жорий ой"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Last Month"
+msgstr "Ўтган ой"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "This Quarter"
+msgstr "Жорий чорак"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_search_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_search_view
+msgid "This Year"
+msgstr "Жорий йил"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Last 30 Days"
+msgstr "Охирги 30 кун"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Last 7 Days"
+msgstr "Охирги 7 кун"
+
+# ─── Dashboard KPI labels ──────────────────────
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "TOTAL REVENUE"
+msgstr "ЖАМИ ДАРОМАД"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "GROSS PROFIT"
+msgstr "ЯЛПИ ФОЙДА"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "PRODUCTS"
+msgstr "МАҲСУЛОТЛАР"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "PARETO CONCENTRATION"
+msgstr "ПАРЕТО КОНЦЕНТРАЦИЯСИ"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "CLASS A"
+msgstr "КЛАСС A"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "CLASS B"
+msgstr "КЛАСС B"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "CLASS C"
+msgstr "КЛАСС C"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "TOTAL"
+msgstr "ЖАМИ"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "orders"
+msgstr "буюртма"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "units"
+msgstr "дона"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Margin:"
+msgstr "Маржа:"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Active / Total"
+msgstr "Фаол / Жами"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "no sales"
+msgstr "сотув йўқ"
+
+# ─── Form sections ─────────────────────────────
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Parameters"
+msgstr "Параметрлар"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "Thresholds"
+msgstr "Чегаралар"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "ABC Thresholds"
+msgstr "ABC чегаралари"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "Tracking"
+msgstr "Кузатиш"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "Linked Analysis"
+msgstr "Боғлиқ таҳлил"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_settings_form_view
+msgid "Default ABC Thresholds"
+msgstr "Стандарт ABC чегаралари"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_settings_form_view
+msgid "Default Category Filter"
+msgstr "Стандарт категория фильтри"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_settings_form_view
+msgid "Manual Trigger"
+msgstr "Қўлда ишга тушириш"
+
+# ─── Field labels: abc.analysis ─────────────────
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__name
+msgid "Analysis Name"
+msgstr "Таҳлил номи"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__date_from
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__date_from
+msgid "Date From"
+msgstr "Сана (дан)"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__date_to
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__date_to
+msgid "Date To"
+msgstr "Сана (гача)"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__categ_ids
+msgid "Product Categories"
+msgstr "Маҳсулот категориялари"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__product_type
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__product_type
+msgid "Product Type"
+msgstr "Маҳсулот тури"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__include_all_products
+msgid "Include All Products"
+msgstr "Барча маҳсулотларни киритиш"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__threshold_a
+msgid "Class A Threshold (%)"
+msgstr "A класс чегараси (%)"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__threshold_b
+msgid "Class B Threshold (%)"
+msgstr "B класс чегараси (%)"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__threshold_b_range
+msgid "Class B Range (%)"
+msgstr "B класс диапазони (%)"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__threshold_c_range
+msgid "Class C Range (%)"
+msgstr "C класс диапазони (%)"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__threshold_a
+msgid "Threshold A (%)"
+msgstr "A чегараси (%)"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__threshold_b
+msgid "Threshold B (%)"
+msgstr "B чегараси (%)"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__line_ids
+msgid "Analysis Lines"
+msgstr "Таҳлил қаторлари"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__state
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__state
+msgid "Status"
+msgstr "Ҳолат"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__company_id
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__company_id
+msgid "Company"
+msgstr "Компания"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__currency_id
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__currency_id
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__currency_id
+msgid "Currency"
+msgstr "Валюта"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__total_revenue
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__total_revenue
+msgid "Total Revenue"
+msgstr "Жами савдо микдори"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__total_cost
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__total_cost
+msgid "Total Cost"
+msgstr "Жами таннарх"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__total_profit
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__gross_profit
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Gross Profit"
+msgstr "Ялпи Фойда"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__avg_margin
+msgid "Average Margin %"
+msgstr "Ўртача маржа %"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__total_qty
+msgid "Total Units Sold"
+msgstr "Жами сотилган"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__total_orders
+msgid "Total Orders"
+msgstr "Жами буюртмалар"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__total_count
+msgid "Total Products"
+msgstr "Жами маҳсулотлар"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__active_count
+msgid "Active (Sold) Products"
+msgstr "Фаол (сотилган) маҳсулотлар"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__dead_count
+msgid "Dead Stock (No Sales)"
+msgstr "Ўлик захира (сотувсиз)"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__pareto_product_pct
+msgid "Pareto Concentration %"
+msgstr "Парето концентрацияси %"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__count_aaa
+msgid "AAA (Star) Count"
+msgstr "AAA (Юлдуз) сони"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__count_ccc
+msgid "CCC (Dead Stock) Count"
+msgstr "CCC (Ўлик захира) сони"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__count_a
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__count_a
+msgid "Revenue A Count"
+msgstr "Даромад бўйича A сони"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__count_b
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__count_b
+msgid "Revenue B Count"
+msgstr "Даромад бўйича B сони"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__count_c
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__count_c
+msgid "Revenue C Count"
+msgstr "Даромад бўйича C сони"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__revenue_a
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__revenue_a
+msgid "Revenue A"
+msgstr "Даромад A"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__revenue_b
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__revenue_b
+msgid "Revenue B"
+msgstr "Даромад B"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__revenue_c
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__revenue_c
+msgid "Revenue C"
+msgstr "Даромад C"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__count_margin_a
+msgid "Profit A Count"
+msgstr "Фойда бўйича A сони"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__count_margin_b
+msgid "Profit B Count"
+msgstr "Фойда бўйича B сони"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__count_margin_c
+msgid "Profit C Count"
+msgstr "Фойда бўйича C сони"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__profit_a
+msgid "Profit A"
+msgstr "Фойда A"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__profit_b
+msgid "Profit B"
+msgstr "Фойда B"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__profit_c
+msgid "Profit C"
+msgstr "Фойда C"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__count_qty_a
+msgid "Quantity A Count"
+msgstr "Сон бўйича A сони"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__count_qty_b
+msgid "Quantity B Count"
+msgstr "Сон бўйича B сони"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__count_qty_c
+msgid "Quantity C Count"
+msgstr "Сон бўйича C сони"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__qty_a
+msgid "Quantity A"
+msgstr "Сон A"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__qty_b
+msgid "Quantity B"
+msgstr "Сон B"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__qty_c
+msgid "Quantity C"
+msgstr "Сон C"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__create_uid
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__create_uid
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_list_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "Created By"
+msgstr "Яратган"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__create_date
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "Created On"
+msgstr "Яратилган сана"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "All categories..."
+msgstr "Барча категориялар..."
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_settings_form_view
+msgid "Leave blank for all products"
+msgstr "Барча маҳсулотлар учун бўш қолдиринг"
+
+# ─── Selection: Product Type ────────────────────
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis__product_type__all
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__product_type__all
+msgid "All Products"
+msgstr "Барча маҳсулотлар"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis__product_type__goods
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__product_type__goods
+msgid "Goods"
+msgstr "Товарлар"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis__product_type__service
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__product_type__service
+msgid "Services"
+msgstr "Хизматлар"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis__product_type__combo
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__product_type__combo
+msgid "Combos"
+msgstr "Комплектлар"
+
+# ─── Selection: State ──────────────────────────
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis__state__draft
+msgid "Draft"
+msgstr "Лойиҳа"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis__state__done
+msgid "Computed"
+msgstr "Ҳисобланган"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__state__pending
+msgid "Pending"
+msgstr "Кутилмоқда"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__state__done
+msgid "Generated"
+msgstr "Яратилди"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__state__error
+msgid "Error"
+msgstr "Хатолик"
+
+# ─── Tab titles ────────────────────────────────
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Analysis Grid (Excel View)"
+msgstr "Таҳлил жадвали (Excel кўриниши)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Category 1 · Revenue"
+msgstr "1-Категория · Даромад"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Category 2 · Profit"
+msgstr "2-Категория · Фойда"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Category 3 · Quantity"
+msgstr "3-Категория · Сон"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Matrix · Actions"
+msgstr "Матрица · Тавсиялар"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Category 1 - Revenue"
+msgstr "1-Категория - Даромад"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Category 2 - Profit"
+msgstr "2-Категория - Фойда"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Category 3 - Quantity"
+msgstr "3-Категория - Сон"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Matrix Recommendations"
+msgstr "Матрица тавсиялари"
+
+# ─── Field labels: abc.analysis.line ───────────
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__analysis_id
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__analysis_id
+msgid "Analysis"
+msgstr "Таҳлил"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__product_id
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Product"
+msgstr "Номенклатура+размер"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__product_code
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "Internal Reference"
+msgstr "Ички код"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__brand
+msgid "Brand"
+msgstr "Бренд"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__categ_id
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Category"
+msgstr "Категория"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__product_color
+msgid "Color"
+msgstr "Ранг"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__uom_id
+msgid "Unit"
+msgstr "Ўлчов бирлиги"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__total_qty
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "Qty Sold"
+msgstr "Сотилган сони"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "Cost"
+msgstr "Таннарх"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__total_revenue
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "Revenue"
+msgstr "Савдо микдори"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "Profit"
+msgstr "Фойда"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__margin_pct
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "Margin %"
+msgstr "Маржа, %"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__revenue_pct
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "% Revenue"
+msgstr "Фойда микдори, %"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Revenue Share %"
+msgstr "Фойда микдори, %"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__cumulative_pct
+msgid "Cumulative %"
+msgstr "Йигилган, %"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__cum_revenue_pct
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Cum. Revenue %"
+msgstr "Фойда микдори йигилгани"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__cum_margin_pct
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Cum. Margin %"
+msgstr "Маржа микдори йигилгани"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Cum. Profit %"
+msgstr "Маржа микдори йигилгани"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__cum_qty_pct
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Cum. Quantity %"
+msgstr "Сон микдори йигилгани"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Cum. Qty %"
+msgstr "Сон микдори йигилгани"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__margin_share_pct
+msgid "% Margin"
+msgstr "Маржа микдори, %"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Profit Share %"
+msgstr "Маржа микдори, %"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__qty_share_pct
+msgid "% Quantity"
+msgstr "Сон микдори, %"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Qty Share %"
+msgstr "Сон микдори, %"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Overall Class"
+msgstr "Умумий категория"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Name"
+msgstr "Номланиши"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__order_count
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "# Orders"
+msgstr "Буюртмалар"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__rank
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__margin_rank
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__qty_rank
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "#"
+msgstr "#"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__abc_class
+msgid "Revenue Class"
+msgstr "Даромад класси"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__margin_abc_class
+msgid "Margin Class"
+msgstr "Класс по марже"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__qty_abc_class
+msgid "Quantity Class"
+msgstr "Сон класси"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "Class"
+msgstr "Класс"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Cat.1 Revenue"
+msgstr "1 Категория"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Cat.2 Profit"
+msgstr "2 Категория"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Cat.3 Qty"
+msgstr "3 Категория"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "1-Kategoriya"
+msgstr "1-Категория"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "2-Kategoriya"
+msgstr "2-Категория"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "3-Kategoriya"
+msgstr "3-Категория"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Daromad, %"
+msgstr "Выручка, %"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Daromad jaml.%"
+msgstr "Выр. накопит.%"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Foyda, %"
+msgstr "Прибыль, %"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Foyda jaml.%"
+msgstr "Приб. накопит.%"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Son, %"
+msgstr "Кол-во, %"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Son jaml.%"
+msgstr "Кол-во накопит.%"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__matrix_class
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Matrix (ABC)"
+msgstr "Матрица (ABC)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "Matrix"
+msgstr "Матрица"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Kod"
+msgstr "Код"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Nomlanishi"
+msgstr "Номланиши"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__matrix_label
+msgid "Matrix Label"
+msgstr "Матрица номи"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__meaning
+msgid "Ma'no"
+msgstr "Маъно"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__department
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Mas'ul bo'lim"
+msgstr "Масъул бўлим"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__detailed_actions
+msgid "Aniq tavsiyalar"
+msgstr "Аниқ тавсиялар"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__recommendation_code
+msgid "Action"
+msgstr "Тавсия"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Action Type"
+msgstr "Ҳаракат тури"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__recommendation
+msgid "Recommendation"
+msgstr "Тавсия"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Recommended Action"
+msgstr "Тавсия этилган ҳаракат"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Type"
+msgstr "Тури"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Ref"
+msgstr "Код"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Unit"
+msgstr "Ўлчов бирлиги"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Rev"
+msgstr "Дар."
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Qty"
+msgstr "Сон"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "Profit Cls"
+msgstr "Фойда кл."
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "Qty Cls"
+msgstr "Сон кл."
+
+# ─── List view header counts ──────────────────
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_list_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "A Products"
+msgstr "A маҳсулотлари"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_list_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "B Products"
+msgstr "B маҳсулотлари"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_list_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "C Products"
+msgstr "C маҳсулотлари"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "Rev A"
+msgstr "Дар. A"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "Rev B"
+msgstr "Дар. B"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "Rev C"
+msgstr "Дар. C"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "Year"
+msgstr "Йил"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "Report"
+msgstr "Ҳисобот"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "From"
+msgstr "(дан)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "To"
+msgstr "(гача)"
+
+# ─── Category summary boxes ────────────────────
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "A · Top Revenue (80%)"
+msgstr "A · Юқори даромад (80%)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "B · Mid Revenue (15%)"
+msgstr "B · Ўрта даромад (15%)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "C · Low Revenue (5%)"
+msgstr "C · Паст даромад (5%)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "A · Top Profit (80%)"
+msgstr "A · Юқори фойда (80%)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "B · Mid Profit (15%)"
+msgstr "B · Ўрта фойда (15%)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "C · Low Profit (5%)"
+msgstr "C · Паст фойда (5%)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "A · High Volume (80%)"
+msgstr "A · Юқори ҳажм (80%)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "B · Mid Volume (15%)"
+msgstr "B · Ўрта ҳажм (15%)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "C · Low Volume (5%)"
+msgstr "C · Паст ҳажм (5%)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "products"
+msgstr "маҳсулот"
+
+# ─── Search filters ────────────────────────────
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Revenue A (Top)"
+msgstr "Даромад A (юқори)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Revenue B (Mid)"
+msgstr "Даромад B (ўрта)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Revenue C (Low)"
+msgstr "Даромад C (паст)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Profit A"
+msgstr "Фойда A"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Profit C"
+msgstr "Фойда C"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "High Volume (Qty A)"
+msgstr "Юқори ҳажм (Сон A)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Star Products (AAA)"
+msgstr "Юлдуз маҳсулотлари (AAA)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Hidden Gems"
+msgstr "Яширин дурдоналар"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "No Sales"
+msgstr "Сотувсиз"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_search_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_search_view
+msgid "Group By"
+msgstr "Гуруҳлаш"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Revenue Class"
+msgstr "Даромад класси"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Profit Class"
+msgstr "Фойда класси"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Quantity Class"
+msgstr "Сон класси"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_search_view
+msgid "Computed"
+msgstr "Ҳисобланган"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_search_view
+msgid "Draft"
+msgstr "Лойиҳа"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_search_view
+msgid "My Reports"
+msgstr "Менинг ҳисоботларим"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_search_view
+msgid "Done"
+msgstr "Тайёр"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_search_view
+msgid "Pending"
+msgstr "Кутилмоқда"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_search_view
+msgid "Errors"
+msgstr "Хатолар"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_search_view
+msgid "Month"
+msgstr "Ой"
+
+# ─── Selection: ABC Class ──────────────────────
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__abc_class__A
+msgid "A - High Value"
+msgstr "A - Юқори қиймат"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__abc_class__B
+msgid "B - Medium Value"
+msgstr "B - Ўрта қиймат"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__abc_class__C
+msgid "C - Low Value"
+msgstr "C - Паст қиймат"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__margin_abc_class__A
+msgid "A - High Margin"
+msgstr "A - Юқори маржа"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__margin_abc_class__B
+msgid "B - Medium Margin"
+msgstr "B - Ўрта маржа"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__margin_abc_class__C
+msgid "C - Low Margin"
+msgstr "C - Паст маржа"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__qty_abc_class__A
+msgid "A - High Qty"
+msgstr "A - Юқори сон"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__qty_abc_class__B
+msgid "B - Medium Qty"
+msgstr "B - Ўрта сон"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__qty_abc_class__C
+msgid "C - Low Qty"
+msgstr "C - Паст сон"
+
+# ─── Selection: Recommendation Code ────────────
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__star
+msgid "Star"
+msgstr "Юлдуз"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__premium
+msgid "Premium"
+msgstr "Премиум"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__high_value
+msgid "High Value"
+msgstr "Юқори қиймат"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__popular_low_margin
+msgid "Popular, Low Margin"
+msgstr "Машҳур, паст маржа"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__solid
+msgid "Solid"
+msgstr "Барқарор"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__slow_high_value
+msgid "Slow, High Value"
+msgstr "Секин, юқори қиймат"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__commodity
+msgid "Commodity"
+msgstr "Оммавий"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__volume_driver
+msgid "Volume Driver"
+msgstr "Ҳажм лидери"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__cash_cow_risk
+msgid "Revenue at Risk"
+msgstr "Хавф остидаги даромад"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__profit_leader
+msgid "Profit Leader"
+msgstr "Фойда лидери"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__hidden_gem
+msgid "Hidden Gem"
+msgstr "Яширин дурдона"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__niche_profit
+msgid "Niche Profit"
+msgstr "Соҳавий фойда"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__balanced
+msgid "Balanced"
+msgstr "Мувозанатли"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__standard
+msgid "Standard"
+msgstr "Стандарт"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__mid_slow
+msgid "Mid Slow"
+msgstr "Ўрта-секин"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__high_volume_low_margin
+msgid "Bulk, Low Margin"
+msgstr "Оммавий, паст маржа"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__ok_filler
+msgid "Filler"
+msgstr "Ассортимент"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__review
+msgid "Review"
+msgstr "Қайта кўриб чиқиш"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__rising_star
+msgid "Rising Star"
+msgstr "Юксалаётган юлдуз"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__margin_winner
+msgid "Margin Winner"
+msgstr "Маржа бўйича лидер"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__niche_premium
+msgid "Niche Premium"
+msgstr "Соҳавий премиум"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__bulk_seller
+msgid "Bulk Seller"
+msgstr "Оммавий бестселлер"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__fair
+msgid "Fair"
+msgstr "Ўртача"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__weak
+msgid "Weak"
+msgstr "Заиф"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__volume_no_value
+msgid "Volume, No Value"
+msgstr "Ҳажм, қийматсиз"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__tail
+msgid "Long Tail"
+msgstr "Узун дум"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__discontinue
+msgid "Discontinue"
+msgstr "Сотувдан олиб ташлаш"
+
+# ─── Selection: Month ──────────────────────────
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__1
+msgid "January"
+msgstr "Январ"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__2
+msgid "February"
+msgstr "Февраль"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__3
+msgid "March"
+msgstr "Март"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__4
+msgid "April"
+msgstr "Апрел"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__5
+msgid "May"
+msgstr "Май"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__6
+msgid "June"
+msgstr "Июн"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__7
+msgid "July"
+msgstr "Июл"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__8
+msgid "August"
+msgstr "Август"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__9
+msgid "September"
+msgstr "Сентябр"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__10
+msgid "October"
+msgstr "Октябр"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__11
+msgid "November"
+msgstr "Ноябр"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__12
+msgid "December"
+msgstr "Декабр"
+
+# ─── Help / alert text ─────────────────────────
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Create New Analysis:"
+msgstr "Янги таҳлил яратиш:"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "All sales data within the selected period will be analyzed."
+msgstr "Танланган давр ичидаги барча сотув маълумотлари таҳлил қилинади."
+
+#. module: abc_analysis
+#: model:ir.actions.act_window,help:abc_analysis.action_abc_analysis
+msgid "No ABC analysis yet"
+msgstr "ҳозирча ABC таҳлили йўқ"
+
+#. module: abc_analysis
+#: model:ir.actions.act_window,help:abc_analysis.action_abc_monthly_reports
+msgid "No monthly reports yet"
+msgstr "ҳозирча ойлик ҳисоботлар йўқ"
+
+#. module: abc_analysis
+#: model:ir.actions.act_window,help:abc_analysis.action_abc_analysis_lines
+msgid "No products have been classified yet"
+msgstr "Маҳсулотлар ҳали таснифланмаган"
+
+# ─── Monthly report fields ─────────────────────
+#. module: abc_analysis
+#: model:ir.model,name:abc_analysis.model_abc_monthly_report
+msgid "ABC Monthly Report"
+msgstr "Ойлик ABC ҳисоботи"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "Monthly ABC Reports"
+msgstr "Ойлик ABC ҳисоботлари"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "Monthly ABC Report"
+msgstr "Ойлик ABC ҳисоботи"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_graph_view
+msgid "Monthly Revenue Trend"
+msgstr "Ойлик даромад тенденцияси"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_pivot_view
+msgid "Monthly ABC Comparison"
+msgstr "Ойлик ABC таққослаш"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__name
+msgid "Report Name"
+msgstr "Ҳисобот номи"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__month
+msgid "Start Month"
+msgstr "Бошланғич ой"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__year
+msgid "Start Year"
+msgstr "Бошланғич йил"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__month_span
+msgid "Month Span"
+msgstr "Ойлар сони"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "Span (months)"
+msgstr "Давом этиши (ой)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "Report Period"
+msgstr "Ҳисобот даври"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_settings_form_view
+msgid "Period"
+msgstr "Давр"
+
+#. module: abc_analysis
+#: code:addons/abc_analysis/models/abc_monthly_report.py:0
+msgid "Month Span must be between 1 and 24."
+msgstr "Ойлар сони 1 ва 24 орасида бўлиши керак."
+
+#. module: abc_analysis
+#: code:addons/abc_analysis/models/abc_monthly_report.py:0
+msgid "ABC Monthly Report"
+msgstr "Ойлик ABC ҳисоботи"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__error_msg
+msgid "Error Message"
+msgstr "Хатолик хабари"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "Error Details"
+msgstr "Хатолик тафсилотлари"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__categ_ids
+msgid "Categories"
+msgstr "Категориялар"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_settings_form_view
+msgid "Also generate now"
+msgstr "Шунингдек, ҳозир яратиш"
+
+#. module: abc_analysis
+#: model:ir.cron,name:abc_analysis.cron_abc_monthly_report
+msgid "ABC Analysis: Generate Monthly Report"
+msgstr "ABC Таҳлил: Ойлик ҳисоботни яратиш"

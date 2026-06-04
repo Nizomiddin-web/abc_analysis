@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_abc_analysis_manager,abc.analysis.manager,model_abc_analysis,base.group_system,1,1,1,1
+access_abc_analysis_user,abc.analysis.user,model_abc_analysis,base.group_user,1,1,1,0
+access_abc_analysis_line_manager,abc.analysis.line.manager,model_abc_analysis_line,base.group_system,1,1,1,1
+access_abc_analysis_line_user,abc.analysis.line.user,model_abc_analysis_line,base.group_user,1,0,0,0
+access_abc_monthly_report_manager,abc.monthly.report.manager,model_abc_monthly_report,base.group_system,1,1,1,1
+access_abc_monthly_report_user,abc.monthly.report.user,model_abc_monthly_report,base.group_user,1,1,1,0
+access_abc_monthly_settings,abc.monthly.settings,model_abc_monthly_settings,base.group_system,1,1,1,1

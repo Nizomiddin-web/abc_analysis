@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SCHEDULED ACTION (CRON)
+         Runs on the 1st of every month at 06:00
+    ═══════════════════════════════════════════════════════ -->
+    <record id="cron_abc_monthly_report" model="ir.cron">
+        <field name="name">ABC Analysis: Generate Monthly Report</field>
+        <field name="model_id" ref="model_abc_monthly_report"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_generate_monthly_report()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">months</field>
+        <field name="active">True</field>
+        <field name="nextcall" eval="(datetime.now() + relativedelta(months=1)).replace(day=1, hour=6, minute=0, second=0)"/>
+        <field name="priority">10</field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════
+         MONTHLY REPORT — LIST VIEW
+    ═══════════════════════════════════════════════════════ -->
+    <record id="abc_monthly_report_list_view" model="ir.ui.view">
+        <field name="name">abc.monthly.report.list</field>
+        <field name="model">abc.monthly.report</field>
+        <field name="arch" type="xml">
+            <list string="Monthly ABC Reports"
+                  decoration-success="state == 'done'"
+                  decoration-warning="state == 'pending'"
+                  decoration-danger="state == 'error'">
+                <field name="name" string="Report"/>
+                <field name="year" string="Year"/>
+                <field name="month" string="Start Month"/>
+                <field name="month_span" string="Span (months)"/>
+                <field name="date_from" string="From"/>
+                <field name="date_to" string="To"/>
+                <field name="count_a" string="A Products"
+                       decoration-success="count_a > 0"/>
+                <field name="count_b" string="B Products"/>
+                <field name="count_c" string="C Products"/>
+                <field name="total_revenue" string="Total Revenue"
+                       widget="monetary"
+                       options="{'currency_field': 'currency_id'}"/>
+                <field name="revenue_a" string="Rev A"
+                       widget="monetary"
+                       options="{'currency_field': 'currency_id'}"/>
+                <field name="revenue_b" string="Rev B"
+                       widget="monetary"
+                       options="{'currency_field': 'currency_id'}"/>
+                <field name="revenue_c" string="Rev C"
+                       widget="monetary"
+                       options="{'currency_field': 'currency_id'}"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'"
+                       decoration-warning="state == 'pending'"
+                       decoration-danger="state == 'error'"/>
+                <field name="create_uid" string="Created By" widget="many2one_avatar_user" optional="show"/>
+                <button name="action_generate" string="Generate"
+                        type="object" icon="fa-refresh"
+                        invisible="state == 'done'"/>
+                <button name="action_export_excel" string="Excel"
+                        type="object" icon="fa-file-excel-o"
+                        invisible="state != 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════
+         MONTHLY REPORT — FORM VIEW
+    ═══════════════════════════════════════════════════════ -->
+    <record id="abc_monthly_report_form_view" model="ir.ui.view">
+        <field name="name">abc.monthly.report.form</field>
+        <field name="model">abc.monthly.report</field>
+        <field name="arch" type="xml">
+            <form string="Monthly ABC Report">
+                <header>
+                    <button name="action_generate" string="Generate Report"
+                            type="object" class="btn-primary"
+                            invisible="state == 'done'"/>
+                    <button name="action_generate" string="Re-Generate"
+                            type="object" class="btn-secondary"
+                            invisible="state != 'done'"/>
+                    <button name="action_view_analysis" string="View Full Analysis"
+                            type="object" class="btn-info"
+                            invisible="state != 'done'"/>
+                    <button name="action_export_excel" string="Export Excel"
+                            type="object" class="btn-success"
+                            invisible="state != 'done'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="pending,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+
+                    <!-- KPI dashboard shown after generation -->
+                    <div class="o_abc_dashboard"
+                         invisible="state != 'done'">
+                        <div class="o_abc_stat_box o_abc_class_a">
+                            <div class="o_abc_stat_label">CLASS A</div>
+                            <div class="o_abc_stat_count">
+                                <field name="count_a" readonly="1"/> products
+                            </div>
+                            <div class="o_abc_stat_revenue">
+                                <field name="revenue_a" readonly="1" widget="monetary"
+                                       options="{'currency_field': 'currency_id'}"/>
+                            </div>
+                        </div>
+                        <div class="o_abc_stat_box o_abc_class_b">
+                            <div class="o_abc_stat_label">CLASS B</div>
+                            <div class="o_abc_stat_count">
+                                <field name="count_b" readonly="1"/> products
+                            </div>
+                            <div class="o_abc_stat_revenue">
+                                <field name="revenue_b" readonly="1" widget="monetary"
+                                       options="{'currency_field': 'currency_id'}"/>
+                            </div>
+                        </div>
+                        <div class="o_abc_stat_box o_abc_class_c">
+                            <div class="o_abc_stat_label">CLASS C</div>
+                            <div class="o_abc_stat_count">
+                                <field name="count_c" readonly="1"/> products
+                            </div>
+                            <div class="o_abc_stat_revenue">
+                                <field name="revenue_c" readonly="1" widget="monetary"
+                                       options="{'currency_field': 'currency_id'}"/>
+                            </div>
+                        </div>
+                        <div class="o_abc_stat_box o_abc_class_total">
+                            <div class="o_abc_stat_label">TOTAL</div>
+                            <div class="o_abc_stat_count">
+                                <field name="total_revenue" readonly="1" widget="monetary"
+                                       options="{'currency_field': 'currency_id'}"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <group>
+                        <group string="Report Period">
+                            <field name="month"/>
+                            <field name="year"/>
+                            <field name="month_span"/>
+                            <field name="date_from" readonly="1"/>
+                            <field name="date_to" readonly="1"/>
+                            <field name="product_type"/>
+                            <field name="company_id"
+                                   groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="ABC Thresholds">
+                            <field name="threshold_a"/>
+                            <field name="threshold_b"/>
+                            <field name="categ_ids" widget="many2many_tags"
+                                   placeholder="All categories..."/>
+                        </group>
+                        <group string="Tracking">
+                            <field name="create_uid" readonly="1" string="Created By"/>
+                            <field name="create_date" readonly="1" string="Created On"/>
+                        </group>
+                    </group>
+
+                    <group invisible="state != 'error'">
+                        <field name="error_msg" string="Error Details"
+                               readonly="1" widget="text"
+                               style="color:red"/>
+                    </group>
+
+                    <!-- Linked analysis info -->
+                    <group string="Linked Analysis"
+                           invisible="state != 'done'">
+                        <field name="analysis_id" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════
+         MONTHLY REPORT — GRAPH (trend over time)
+    ═══════════════════════════════════════════════════════ -->
+    <record id="abc_monthly_report_graph_view" model="ir.ui.view">
+        <field name="name">abc.monthly.report.graph</field>
+        <field name="model">abc.monthly.report</field>
+        <field name="arch" type="xml">
+            <graph string="Monthly Revenue Trend" type="line">
+                <field name="name" type="row"/>
+                <field name="total_revenue" type="measure"/>
+                <field name="revenue_a" type="measure"/>
+                <field name="revenue_b" type="measure"/>
+                <field name="revenue_c" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════
+         MONTHLY REPORT — PIVOT (compare months)
+    ═══════════════════════════════════════════════════════ -->
+    <record id="abc_monthly_report_pivot_view" model="ir.ui.view">
+        <field name="name">abc.monthly.report.pivot</field>
+        <field name="model">abc.monthly.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Monthly ABC Comparison" display_quantity="true">
+                <field name="year"  type="col"/>
+                <field name="month" type="row"/>
+                <field name="total_revenue" type="measure"/>
+                <field name="revenue_a"     type="measure"/>
+                <field name="revenue_b"     type="measure"/>
+                <field name="revenue_c"     type="measure"/>
+                <field name="count_a"       type="measure"/>
+                <field name="count_b"       type="measure"/>
+                <field name="count_c"       type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SEARCH VIEW
+    ═══════════════════════════════════════════════════════ -->
+    <record id="abc_monthly_report_search_view" model="ir.ui.view">
+        <field name="name">abc.monthly.report.search</field>
+        <field name="model">abc.monthly.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Monthly Reports">
+                <field name="name"/>
+                <field name="year"/>
+                <field name="month"/>
+                <filter string="My Reports" name="my_reports" domain="[('create_uid','=',uid)]"/>
+                <separator/>
+                <filter string="Done"    name="done"    domain="[('state','=','done')]"/>
+                <filter string="Pending" name="pending" domain="[('state','=','pending')]"/>
+                <filter string="Errors"  name="error"   domain="[('state','=','error')]"/>
+                <separator/>
+                <filter string="This Year" name="this_year"
+                        domain="[('year','=', (context_today()).year)]"/>
+                <group>
+                    <filter string="Year"  name="grp_year"  context="{'group_by': 'year'}"/>
+                    <filter string="Month" name="grp_month" context="{'group_by': 'month'}"/>
+                    <filter string="Created By" name="group_creator" context="{'group_by': 'create_uid'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════
+         ACTIONS
+    ═══════════════════════════════════════════════════════ -->
+    <record id="action_abc_monthly_reports" model="ir.actions.act_window">
+        <field name="name">Monthly Reports</field>
+        <field name="res_model">abc.monthly.report</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="search_view_id" ref="abc_monthly_report_search_view"/>
+        <field name="context">{'search_default_this_year': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No monthly reports yet
+            </p>
+            <p>
+                Reports are generated automatically on the <strong>1st of each month</strong>.
+                You can also create one manually using the <strong>New</strong> button.
+            </p>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SETTINGS WIZARD VIEW
+    ═══════════════════════════════════════════════════════ -->
+    <record id="abc_monthly_settings_form_view" model="ir.ui.view">
+        <field name="name">abc.monthly.settings.form</field>
+        <field name="model">abc.monthly.settings</field>
+        <field name="arch" type="xml">
+            <form string="Monthly Report Settings">
+                <sheet>
+                    <div class="alert alert-info" role="alert">
+                        <strong>Auto-Schedule:</strong> Reports are generated automatically
+                        on the <strong>1st of every month</strong>.
+                        By default each run covers the <b>previous calendar month</b>, but you can
+                        change the <b>Month Span</b> below (e.g. 3 = last quarter, 12 = full year).
+                    </div>
+                    <group>
+                        <group string="Period">
+                            <field name="month_span"
+                                   help="How many consecutive months each scheduled report should cover (1 = single month, 3 = quarter, 12 = year)."/>
+                        </group>
+                        <group string="Default ABC Thresholds">
+                            <field name="threshold_a"
+                                   help="Cumulative revenue % cutoff for Class A"/>
+                            <field name="threshold_b"
+                                   help="Cumulative revenue % cutoff for Class A+B"/>
+                        </group>
+                        <group string="Default Category Filter">
+                            <field name="categ_ids" widget="many2many_tags"
+                                   placeholder="Leave blank for all products"/>
+                            <field name="product_type"/>
+                        </group>
+                    </group>
+                    <group string="Manual Trigger">
+                        <field name="generate_now"
+                               help="Run the cron immediately after saving to generate the report for the configured period"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_save" string="Save Settings"
+                            type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_abc_monthly_settings" model="ir.actions.act_window">
+        <field name="name">Monthly Report Settings</field>
+        <field name="res_model">abc.monthly.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

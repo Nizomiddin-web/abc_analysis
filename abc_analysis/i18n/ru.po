@@ -1,0 +1,1627 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* abc_analysis
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"PO-Revision-Date: 2026-04-21 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Russian (ru)\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#. module: abc_analysis
+#: model:ir.module.module,shortdesc:base.module_abc_analysis
+msgid "ABC Product Analysis"
+msgstr "ABC анализ товаров"
+
+#. module: abc_analysis
+#: model:ir.actions.act_window,name:abc_analysis.action_abc_analysis
+#: model:ir.model,name:abc_analysis.model_abc_analysis
+#: model:ir.ui.menu,name:abc_analysis.menu_abc_analysis_root
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "ABC Analysis"
+msgstr "ABC Анализ"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_list_view
+msgid "ABC Analyses"
+msgstr "ABC Анализы"
+
+#. module: abc_analysis
+#: model:ir.model,name:abc_analysis.model_abc_analysis_line
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "ABC Analysis Lines"
+msgstr "Строки ABC анализа"
+
+#. module: abc_analysis
+#: model:ir.actions.act_window,name:abc_analysis.action_abc_analysis_new
+msgid "New ABC Analysis"
+msgstr "Новый ABC анализ"
+
+#. module: abc_analysis
+#: model:ir.ui.menu,name:abc_analysis.menu_abc_analysis_new
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_list_view
+msgid "New Analysis"
+msgstr "Новый анализ"
+
+#. module: abc_analysis
+#: model:ir.ui.menu,name:abc_analysis.menu_abc_analysis_list
+msgid "All Analyses"
+msgstr "Все анализы"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_search_view
+msgid "My Analyses"
+msgstr "Мои анализы"
+
+#. module: abc_analysis
+#: model:ir.actions.act_window,name:abc_analysis.action_abc_analysis_lines
+#: model:ir.ui.menu,name:abc_analysis.menu_abc_analysis_lines
+msgid "Products by Class"
+msgstr "Товары по классам"
+
+#. module: abc_analysis
+#: model:ir.actions.act_window,name:abc_analysis.action_abc_monthly_reports
+#: model:ir.ui.menu,name:abc_analysis.menu_abc_monthly_reports
+msgid "Monthly Reports"
+msgstr "Ежемесячные отчёты"
+
+#. module: abc_analysis
+#: model:ir.actions.act_window,name:abc_analysis.action_abc_monthly_settings
+#: model:ir.ui.menu,name:abc_analysis.menu_abc_monthly_settings
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_settings_form_view
+msgid "Monthly Report Settings"
+msgstr "Настройки ежемесячных отчётов"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_search_view
+msgid "Search ABC Analyses"
+msgstr "Поиск ABC анализов"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Search Lines"
+msgstr "Поиск строк"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_search_view
+msgid "Search Monthly Reports"
+msgstr "Поиск ежемесячных отчётов"
+
+# ─── Buttons / actions ─────────────────────────
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Recompute"
+msgstr "Пересчитать"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Run Analysis"
+msgstr "Запустить анализ"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "▶  Run Analysis"
+msgstr "▶  Запустить анализ"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "Export to Excel"
+msgstr "Экспорт в Excel"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "Export Excel"
+msgstr "Экспорт Excel"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "Excel"
+msgstr "Excel"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "Generate"
+msgstr "Сгенерировать"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "Generate Report"
+msgstr "Сгенерировать отчёт"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "Re-Generate"
+msgstr "Пересоздать"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "View Full Analysis"
+msgstr "Открыть полный анализ"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_settings_form_view
+msgid "Save Settings"
+msgstr "Сохранить настройки"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Reset"
+msgstr "Сбросить"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_settings_form_view
+msgid "Cancel"
+msgstr "Отмена"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Star (AAA)"
+msgstr "Звезда (AAA)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Dead Stock (CCC)"
+msgstr "Мёртвый запас (CCC)"
+
+#. module: abc_analysis
+#: code:addons/abc_analysis/models/abc_analysis.py:0
+msgid "Star Products (AAA)"
+msgstr "Звёздные товары (AAA)"
+
+#. module: abc_analysis
+#: code:addons/abc_analysis/models/abc_analysis.py:0
+msgid "Dead Stock Candidates (CCC)"
+msgstr "Кандидаты в мёртвый запас (CCC)"
+
+# ─── Quick period presets ──────────────────────
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Quick Period:"
+msgstr "Быстрый период:"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "This Month"
+msgstr "Текущий месяц"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Last Month"
+msgstr "Прошлый месяц"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "This Quarter"
+msgstr "Текущий квартал"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_search_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_search_view
+msgid "This Year"
+msgstr "Текущий год"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Last 30 Days"
+msgstr "Последние 30 дней"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Last 7 Days"
+msgstr "Последние 7 дней"
+
+# ─── Dashboard KPI labels ──────────────────────
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "TOTAL REVENUE"
+msgstr "ОБЩАЯ ВЫРУЧКА"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "GROSS PROFIT"
+msgstr "ВАЛОВАЯ ПРИБЫЛЬ"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "PRODUCTS"
+msgstr "ТОВАРЫ"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "PARETO CONCENTRATION"
+msgstr "ПАРЕТО · 80% ВЫРУЧКИ"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "CLASS A"
+msgstr "КЛАСС A"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "CLASS B"
+msgstr "КЛАСС B"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "CLASS C"
+msgstr "КЛАСС C"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "TOTAL"
+msgstr "ВСЕГО"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "orders"
+msgstr "заказов"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "units"
+msgstr "ед."
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Margin:"
+msgstr "Маржа:"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Active / Total"
+msgstr "Активных / Всего"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "no sales"
+msgstr "без продаж"
+
+# ─── Form sections ─────────────────────────────
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Parameters"
+msgstr "Параметры"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "Thresholds"
+msgstr "Пороги"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "ABC Thresholds"
+msgstr "Пороги ABC"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "Tracking"
+msgstr "Отслеживание"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "Linked Analysis"
+msgstr "Связанный анализ"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_settings_form_view
+msgid "Default ABC Thresholds"
+msgstr "Пороги ABC по умолчанию"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_settings_form_view
+msgid "Default Category Filter"
+msgstr "Фильтр категорий по умолчанию"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_settings_form_view
+msgid "Manual Trigger"
+msgstr "Ручной запуск"
+
+# ─── Field labels: abc.analysis ─────────────────
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__name
+msgid "Analysis Name"
+msgstr "Название анализа"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__date_from
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__date_from
+msgid "Date From"
+msgstr "Дата с"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__date_to
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__date_to
+msgid "Date To"
+msgstr "Дата по"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__categ_ids
+msgid "Product Categories"
+msgstr "Категории товаров"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__product_type
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__product_type
+msgid "Product Type"
+msgstr "Тип товара"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__include_all_products
+msgid "Include All Products"
+msgstr "Включая все товары"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__threshold_a
+msgid "Class A Threshold (%)"
+msgstr "Порог класса A (%)"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__threshold_b
+msgid "Class B Threshold (%)"
+msgstr "Порог класса B (%)"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__threshold_b_range
+msgid "Class B Range (%)"
+msgstr "Диапазон класса B (%)"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__threshold_c_range
+msgid "Class C Range (%)"
+msgstr "Диапазон класса C (%)"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__threshold_a
+msgid "Threshold A (%)"
+msgstr "Порог A (%)"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__threshold_b
+msgid "Threshold B (%)"
+msgstr "Порог B (%)"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__line_ids
+msgid "Analysis Lines"
+msgstr "Строки анализа"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__state
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__state
+msgid "Status"
+msgstr "Статус"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__company_id
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__company_id
+msgid "Company"
+msgstr "Компания"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__currency_id
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__currency_id
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__currency_id
+msgid "Currency"
+msgstr "Валюта"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__total_revenue
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__total_revenue
+msgid "Total Revenue"
+msgstr "Общая выручка"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__total_cost
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__total_cost
+msgid "Total Cost"
+msgstr "Общая себестоимость"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__total_profit
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__gross_profit
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Gross Profit"
+msgstr "Валовая прибыль"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__avg_margin
+msgid "Average Margin %"
+msgstr "Средняя маржа %"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__total_qty
+msgid "Total Units Sold"
+msgstr "Всего продано шт."
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__total_orders
+msgid "Total Orders"
+msgstr "Всего заказов"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__total_count
+msgid "Total Products"
+msgstr "Всего товаров"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__active_count
+msgid "Active (Sold) Products"
+msgstr "Активные (проданные) товары"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__dead_count
+msgid "Dead Stock (No Sales)"
+msgstr "Мёртвый запас (без продаж)"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__pareto_product_pct
+msgid "Pareto Concentration %"
+msgstr "Концентрация Парето %"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__count_aaa
+msgid "AAA (Star) Count"
+msgstr "AAA (Звезда) Количество"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__count_ccc
+msgid "CCC (Dead Stock) Count"
+msgstr "CCC (Мёртвый запас) Количество"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__count_a
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__count_a
+msgid "Revenue A Count"
+msgstr "Количество A по выручке"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__count_b
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__count_b
+msgid "Revenue B Count"
+msgstr "Количество B по выручке"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__count_c
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__count_c
+msgid "Revenue C Count"
+msgstr "Количество C по выручке"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__revenue_a
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__revenue_a
+msgid "Revenue A"
+msgstr "Выручка A"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__revenue_b
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__revenue_b
+msgid "Revenue B"
+msgstr "Выручка B"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__revenue_c
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__revenue_c
+msgid "Revenue C"
+msgstr "Выручка C"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__count_margin_a
+msgid "Profit A Count"
+msgstr "Количество A по прибыли"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__count_margin_b
+msgid "Profit B Count"
+msgstr "Количество B по прибыли"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__count_margin_c
+msgid "Profit C Count"
+msgstr "Количество C по прибыли"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__profit_a
+msgid "Profit A"
+msgstr "Прибыль A"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__profit_b
+msgid "Profit B"
+msgstr "Прибыль B"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__profit_c
+msgid "Profit C"
+msgstr "Прибыль C"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__count_qty_a
+msgid "Quantity A Count"
+msgstr "Количество A по объёму"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__count_qty_b
+msgid "Quantity B Count"
+msgstr "Количество B по объёму"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__count_qty_c
+msgid "Quantity C Count"
+msgstr "Количество C по объёму"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__qty_a
+msgid "Quantity A"
+msgstr "Объём A"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__qty_b
+msgid "Quantity B"
+msgstr "Объём B"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__qty_c
+msgid "Quantity C"
+msgstr "Объём C"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__create_uid
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__create_uid
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_list_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "Created By"
+msgstr "Создал"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis__create_date
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "Created On"
+msgstr "Дата создания"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "All categories..."
+msgstr "Все категории..."
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_settings_form_view
+msgid "Leave blank for all products"
+msgstr "Оставьте пустым для всех товаров"
+
+# ─── Selection: Product Type ────────────────────
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis__product_type__all
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__product_type__all
+msgid "All Products"
+msgstr "Все товары"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis__product_type__goods
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__product_type__goods
+msgid "Goods"
+msgstr "Товары"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis__product_type__service
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__product_type__service
+msgid "Services"
+msgstr "Услуги"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis__product_type__combo
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__product_type__combo
+msgid "Combos"
+msgstr "Комплекты"
+
+# ─── Selection: State ──────────────────────────
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis__state__draft
+msgid "Draft"
+msgstr "Черновик"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis__state__done
+msgid "Computed"
+msgstr "Рассчитано"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__state__pending
+msgid "Pending"
+msgstr "Ожидает"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__state__done
+msgid "Generated"
+msgstr "Сгенерирован"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__state__error
+msgid "Error"
+msgstr "Ошибка"
+
+# ─── Tab titles ────────────────────────────────
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Analysis Grid (Excel View)"
+msgstr "Полная таблица (вид Excel)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Category 1 · Revenue"
+msgstr "Категория 1 · Выручка"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Category 2 · Profit"
+msgstr "Категория 2 · Прибыль"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Category 3 · Quantity"
+msgstr "Категория 3 · Количество"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Matrix · Actions"
+msgstr "Матрица · Рекомендации"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Category 1 - Revenue"
+msgstr "Категория 1 - Выручка"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Category 2 - Profit"
+msgstr "Категория 2 - Прибыль"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Category 3 - Quantity"
+msgstr "Категория 3 - Количество"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Matrix Recommendations"
+msgstr "Рекомендации матрицы"
+
+# ─── Field labels: abc.analysis.line ───────────
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__analysis_id
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__analysis_id
+msgid "Analysis"
+msgstr "Анализ"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__product_id
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Product"
+msgstr "Товар"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__product_code
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "Internal Reference"
+msgstr "Внутренний код"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__brand
+msgid "Brand"
+msgstr "Бренд"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__categ_id
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Category"
+msgstr "Категория"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__product_color
+msgid "Color"
+msgstr "Цвет"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__uom_id
+msgid "Unit"
+msgstr "Ед. изм."
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__total_qty
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "Qty Sold"
+msgstr "Продано шт."
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "Cost"
+msgstr "Себестоимость"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__total_revenue
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "Revenue"
+msgstr "Выручка"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "Profit"
+msgstr "Прибыль"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__margin_pct
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "Margin %"
+msgstr "Маржа, %"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__revenue_pct
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "% Revenue"
+msgstr "Доля выручки, %"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Revenue Share %"
+msgstr "Доля выручки, %"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__cumulative_pct
+msgid "Cumulative %"
+msgstr "Накопительно, %"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__cum_revenue_pct
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Cum. Revenue %"
+msgstr "Накопит. выручка, %"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__cum_margin_pct
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Cum. Margin %"
+msgstr "Накопит. маржа, %"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Cum. Profit %"
+msgstr "Накопит. прибыль, %"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__cum_qty_pct
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Cum. Quantity %"
+msgstr "Накопит. кол-во, %"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Cum. Qty %"
+msgstr "Накопит. кол-во, %"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__margin_share_pct
+msgid "% Margin"
+msgstr "Доля прибыли, %"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Profit Share %"
+msgstr "Доля прибыли, %"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__qty_share_pct
+msgid "% Quantity"
+msgstr "Доля кол-ва, %"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Qty Share %"
+msgstr "Доля кол-ва, %"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Overall Class"
+msgstr "Общая категория"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Name"
+msgstr "Название"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__order_count
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "# Orders"
+msgstr "Заказы"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__rank
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__margin_rank
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__qty_rank
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "#"
+msgstr "#"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__abc_class
+msgid "Revenue Class"
+msgstr "Класс по выручке"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__margin_abc_class
+msgid "Margin Class"
+msgstr "Класс по марже"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__qty_abc_class
+msgid "Quantity Class"
+msgstr "Класс по количеству"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "Class"
+msgstr "Класс"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Cat.1 Revenue"
+msgstr "Кат.1 Выручка"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Cat.2 Profit"
+msgstr "Кат.2 Прибыль"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Cat.3 Qty"
+msgstr "Кат.3 Кол-во"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "1-Kategoriya"
+msgstr "1-Категория"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "2-Kategoriya"
+msgstr "2-Категория"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "3-Kategoriya"
+msgstr "3-Категория"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Daromad, %"
+msgstr "Выручка, %"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Daromad jaml.%"
+msgstr "Выр. накопит.%"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Foyda, %"
+msgstr "Прибыль, %"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Foyda jaml.%"
+msgstr "Приб. накопит.%"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Son, %"
+msgstr "Кол-во, %"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Son jaml.%"
+msgstr "Кол-во накопит.%"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__matrix_class
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Matrix (ABC)"
+msgstr "Матрица (ABC)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "Matrix"
+msgstr "Матрица"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Kod"
+msgstr "Код"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Nomlanishi"
+msgstr "Название"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__matrix_label
+msgid "Matrix Label"
+msgstr "Название матрицы"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__meaning
+msgid "Ma'no"
+msgstr "Значение"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__department
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Mas'ul bo'lim"
+msgstr "Ответственный отдел"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__detailed_actions
+msgid "Aniq tavsiyalar"
+msgstr "Конкретные рекомендации"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__recommendation_code
+msgid "Action"
+msgstr "Действие"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Action Type"
+msgstr "Тип действия"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_analysis_line__recommendation
+msgid "Recommendation"
+msgstr "Рекомендация"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Recommended Action"
+msgstr "Рекомендуемое действие"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Type"
+msgstr "Тип"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Ref"
+msgstr "Код"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Unit"
+msgstr "Ед. изм."
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Rev"
+msgstr "Выр."
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Qty"
+msgstr "Кол-во"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "Profit Cls"
+msgstr "Класс приб."
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_list_view
+msgid "Qty Cls"
+msgstr "Класс кол-ва"
+
+# ─── List view header counts ──────────────────
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_list_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "A Products"
+msgstr "A товаров"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_list_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "B Products"
+msgstr "B товаров"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_list_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "C Products"
+msgstr "C товаров"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "Rev A"
+msgstr "Выр. A"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "Rev B"
+msgstr "Выр. B"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "Rev C"
+msgstr "Выр. C"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "Year"
+msgstr "Год"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "Report"
+msgstr "Отчёт"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "From"
+msgstr "С"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "To"
+msgstr "По"
+
+# ─── Category summary boxes ────────────────────
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "A · Top Revenue (80%)"
+msgstr "A · Высокая выручка (80%)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "B · Mid Revenue (15%)"
+msgstr "B · Средняя выручка (15%)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "C · Low Revenue (5%)"
+msgstr "C · Низкая выручка (5%)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "A · Top Profit (80%)"
+msgstr "A · Высокая прибыль (80%)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "B · Mid Profit (15%)"
+msgstr "B · Средняя прибыль (15%)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "C · Low Profit (5%)"
+msgstr "C · Низкая прибыль (5%)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "A · High Volume (80%)"
+msgstr "A · Высокий объём (80%)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "B · Mid Volume (15%)"
+msgstr "B · Средний объём (15%)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "C · Low Volume (5%)"
+msgstr "C · Низкий объём (5%)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "products"
+msgstr "товаров"
+
+# ─── Search filters ────────────────────────────
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Revenue A (Top)"
+msgstr "Выручка A (высокая)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Revenue B (Mid)"
+msgstr "Выручка B (средняя)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Revenue C (Low)"
+msgstr "Выручка C (низкая)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Profit A"
+msgstr "Прибыль A"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Profit C"
+msgstr "Прибыль C"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "High Volume (Qty A)"
+msgstr "Высокий объём (кол-во A)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Star Products (AAA)"
+msgstr "Звёздные товары (AAA)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Hidden Gems"
+msgstr "Скрытые жемчужины"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "No Sales"
+msgstr "Без продаж"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_search_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_search_view
+msgid "Group By"
+msgstr "Группировать"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Revenue Class"
+msgstr "Класс по выручке"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Profit Class"
+msgstr "Класс по прибыли"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_line_search_view
+msgid "Quantity Class"
+msgstr "Класс по количеству"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_search_view
+msgid "Computed"
+msgstr "Рассчитано"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_search_view
+msgid "Draft"
+msgstr "Черновик"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_search_view
+msgid "My Reports"
+msgstr "Мои отчёты"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_search_view
+msgid "Done"
+msgstr "Готово"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_search_view
+msgid "Pending"
+msgstr "Ожидает"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_search_view
+msgid "Errors"
+msgstr "Ошибки"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_search_view
+msgid "Month"
+msgstr "Месяц"
+
+# ─── Selection: ABC Class ──────────────────────
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__abc_class__A
+msgid "A - High Value"
+msgstr "A - Высокая ценность"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__abc_class__B
+msgid "B - Medium Value"
+msgstr "B - Средняя ценность"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__abc_class__C
+msgid "C - Low Value"
+msgstr "C - Низкая ценность"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__margin_abc_class__A
+msgid "A - High Margin"
+msgstr "A - Высокая маржа"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__margin_abc_class__B
+msgid "B - Medium Margin"
+msgstr "B - Средняя маржа"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__margin_abc_class__C
+msgid "C - Low Margin"
+msgstr "C - Низкая маржа"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__qty_abc_class__A
+msgid "A - High Qty"
+msgstr "A - Высокое кол-во"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__qty_abc_class__B
+msgid "B - Medium Qty"
+msgstr "B - Среднее кол-во"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__qty_abc_class__C
+msgid "C - Low Qty"
+msgstr "C - Низкое кол-во"
+
+# ─── Selection: Recommendation Code ────────────
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__star
+msgid "Star"
+msgstr "Звезда"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__premium
+msgid "Premium"
+msgstr "Премиум"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__high_value
+msgid "High Value"
+msgstr "Высокая ценность"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__popular_low_margin
+msgid "Popular, Low Margin"
+msgstr "Популярный, низкая маржа"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__solid
+msgid "Solid"
+msgstr "Стабильный"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__slow_high_value
+msgid "Slow, High Value"
+msgstr "Медленный, высокая ценность"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__commodity
+msgid "Commodity"
+msgstr "Массовый"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__volume_driver
+msgid "Volume Driver"
+msgstr "Лидер по объёму"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__cash_cow_risk
+msgid "Revenue at Risk"
+msgstr "Выручка под угрозой"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__profit_leader
+msgid "Profit Leader"
+msgstr "Лидер по прибыли"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__hidden_gem
+msgid "Hidden Gem"
+msgstr "Скрытая жемчужина"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__niche_profit
+msgid "Niche Profit"
+msgstr "Нишевая прибыль"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__balanced
+msgid "Balanced"
+msgstr "Сбалансированный"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__standard
+msgid "Standard"
+msgstr "Стандарт"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__mid_slow
+msgid "Mid Slow"
+msgstr "Средне-медленный"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__high_volume_low_margin
+msgid "Bulk, Low Margin"
+msgstr "Массовый, низкая маржа"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__ok_filler
+msgid "Filler"
+msgstr "Ассортиментный"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__review
+msgid "Review"
+msgstr "Пересмотреть"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__rising_star
+msgid "Rising Star"
+msgstr "Восходящая звезда"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__margin_winner
+msgid "Margin Winner"
+msgstr "Лидер по марже"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__niche_premium
+msgid "Niche Premium"
+msgstr "Нишевой премиум"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__bulk_seller
+msgid "Bulk Seller"
+msgstr "Массовый бестселлер"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__fair
+msgid "Fair"
+msgstr "Средне"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__weak
+msgid "Weak"
+msgstr "Слабый"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__volume_no_value
+msgid "Volume, No Value"
+msgstr "Объём без ценности"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__tail
+msgid "Long Tail"
+msgstr "Длинный хвост"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_analysis_line__recommendation_code__discontinue
+msgid "Discontinue"
+msgstr "Снять с продажи"
+
+# ─── Selection: Month ──────────────────────────
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__1
+msgid "January"
+msgstr "Январь"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__2
+msgid "February"
+msgstr "Февраль"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__3
+msgid "March"
+msgstr "Март"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__4
+msgid "April"
+msgstr "Апрель"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__5
+msgid "May"
+msgstr "Май"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__6
+msgid "June"
+msgstr "Июнь"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__7
+msgid "July"
+msgstr "Июль"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__8
+msgid "August"
+msgstr "Август"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__9
+msgid "September"
+msgstr "Сентябрь"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__10
+msgid "October"
+msgstr "Октябрь"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__11
+msgid "November"
+msgstr "Ноябрь"
+
+#. module: abc_analysis
+#: model:ir.model.fields.selection,name:abc_analysis.selection__abc_monthly_report__month__12
+msgid "December"
+msgstr "Декабрь"
+
+# ─── Help / alert text ─────────────────────────
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "Create New Analysis:"
+msgstr "Создать новый анализ:"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_analysis_form_view
+msgid "All sales data within the selected period will be analyzed."
+msgstr "Будут проанализированы все данные о продажах за выбранный период."
+
+#. module: abc_analysis
+#: model:ir.actions.act_window,help:abc_analysis.action_abc_analysis
+msgid "No ABC analysis yet"
+msgstr "ABC анализов пока нет"
+
+#. module: abc_analysis
+#: model:ir.actions.act_window,help:abc_analysis.action_abc_monthly_reports
+msgid "No monthly reports yet"
+msgstr "Ежемесячных отчётов пока нет"
+
+#. module: abc_analysis
+#: model:ir.actions.act_window,help:abc_analysis.action_abc_analysis_lines
+msgid "No products have been classified yet"
+msgstr "Товары ещё не классифицированы"
+
+# ─── Monthly report fields ─────────────────────
+#. module: abc_analysis
+#: model:ir.model,name:abc_analysis.model_abc_monthly_report
+msgid "ABC Monthly Report"
+msgstr "Ежемесячный ABC отчёт"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "Monthly ABC Reports"
+msgstr "Ежемесячные ABC отчёты"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "Monthly ABC Report"
+msgstr "Ежемесячный ABC отчёт"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_graph_view
+msgid "Monthly Revenue Trend"
+msgstr "Тренд выручки по месяцам"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_pivot_view
+msgid "Monthly ABC Comparison"
+msgstr "Сравнение ABC по месяцам"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__name
+msgid "Report Name"
+msgstr "Название отчёта"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__month
+msgid "Start Month"
+msgstr "Начальный месяц"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__year
+msgid "Start Year"
+msgstr "Начальный год"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__month_span
+msgid "Month Span"
+msgstr "Период (в месяцах)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_list_view
+msgid "Span (months)"
+msgstr "Длительность (мес.)"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "Report Period"
+msgstr "Период отчёта"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_settings_form_view
+msgid "Period"
+msgstr "Период"
+
+#. module: abc_analysis
+#: code:addons/abc_analysis/models/abc_monthly_report.py:0
+msgid "Month Span must be between 1 and 24."
+msgstr "Период должен быть от 1 до 24 месяцев."
+
+#. module: abc_analysis
+#: code:addons/abc_analysis/models/abc_monthly_report.py:0
+msgid "ABC Monthly Report"
+msgstr "Ежемесячный ABC отчёт"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__error_msg
+msgid "Error Message"
+msgstr "Сообщение об ошибке"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_report_form_view
+msgid "Error Details"
+msgstr "Детали ошибки"
+
+#. module: abc_analysis
+#: model:ir.model.fields,field_description:abc_analysis.field_abc_monthly_report__categ_ids
+msgid "Categories"
+msgstr "Категории"
+
+#. module: abc_analysis
+#: model_terms:ir.ui.view,arch_db:abc_analysis.abc_monthly_settings_form_view
+msgid "Also generate now"
+msgstr "Также сгенерировать сейчас"
+
+#. module: abc_analysis
+#: model:ir.cron,name:abc_analysis.cron_abc_monthly_report
+msgid "ABC Analysis: Generate Monthly Report"
+msgstr "ABC Анализ: Сгенерировать ежемесячный отчёт"

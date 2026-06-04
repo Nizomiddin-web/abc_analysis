@@ -1,0 +1,739 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ─── Action: New Analysis (must be defined before list view that references it) ─── -->
+    <record id="action_abc_analysis_new" model="ir.actions.act_window">
+        <field name="name">New ABC Analysis</field>
+        <field name="res_model">abc.analysis</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'form_view_initial_mode': 'edit'}</field>
+    </record>
+
+    <!-- ─── ABC Analysis Form View ─── -->
+    <record id="abc_analysis_form_view" model="ir.ui.view">
+        <field name="name">abc.analysis.form</field>
+        <field name="model">abc.analysis</field>
+        <field name="arch" type="xml">
+            <form string="ABC Analysis">
+                <header>
+                    <button name="action_compute" string="Recompute"
+                            type="object" class="btn-primary"
+                            invisible="state == 'draft'"/>
+                    <button name="action_compute" string="Run Analysis"
+                            type="object" class="btn-primary"
+                            invisible="state == 'done'"/>
+                    <button name="action_export_excel" string="Export to Excel"
+                            type="object" class="btn-success"
+                            invisible="state == 'draft'"/>
+                    <button name="action_reset" string="Reset"
+                            type="object" class="btn-secondary"
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box" invisible="state == 'draft'">
+                        <button name="action_view_stars" type="object"
+                                class="oe_stat_button" icon="fa-star"
+                                invisible="count_aaa == 0">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value"><field name="count_aaa"/></span>
+                                <span class="o_stat_text">Star (AAA)</span>
+                            </div>
+                        </button>
+                        <button name="action_view_dead_stock" type="object"
+                                class="oe_stat_button" icon="fa-trash"
+                                invisible="count_ccc == 0">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value"><field name="count_ccc"/></span>
+                                <span class="o_stat_text">Dead Stock (CCC)</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+
+                    <!-- ─── Help panel (how it works) ─── -->
+                    <div class="alert alert-info o_abc_help" role="alert" invisible="state == 'draft'">
+                        <strong>How ABC Analysis Works:</strong>
+                        Each product is ranked <b>three times</b> — by Revenue, Profit and Quantity.
+                        Within each ranking, products are split into
+                        <b>A</b> (top <field name="threshold_a" readonly="1" nolabel="1" class="oe_inline"/>%),
+                        <b>B</b> (next <field name="threshold_b_range" readonly="1" nolabel="1" class="oe_inline"/>%) and
+                        <b>C</b> (bottom <field name="threshold_c_range" readonly="1" nolabel="1" class="oe_inline"/>%) based on cumulative contribution (Pareto principle).
+                        The <b>Matrix</b> (e.g. <code>AAA</code>, <code>AAC</code>, <code>CCC</code>) combines all three classes — see the <i>Matrix · Actions</i> tab for recommendations.
+                    </div>
+
+                    <!-- ─── OVERALL DASHBOARD (first page) ─── -->
+                    <div class="o_abc_dashboard" invisible="state == 'draft'">
+                        <div class="o_abc_stat_box o_abc_revenue">
+                            <div class="o_abc_stat_label">TOTAL REVENUE</div>
+                            <div class="o_abc_stat_count">
+                                <field name="total_revenue" readonly="1" widget="monetary"
+                                       options="{'currency_field': 'currency_id'}"/>
+                            </div>
+                            <div class="o_abc_stat_revenue">
+                                <field name="total_orders" readonly="1"/> orders ·
+                                <field name="total_qty" readonly="1" widget="float" digits="[16,0]"/> units
+                            </div>
+                        </div>
+                        <div class="o_abc_stat_box o_abc_profit">
+                            <div class="o_abc_stat_label">GROSS PROFIT</div>
+                            <div class="o_abc_stat_count">
+                                <field name="total_profit" readonly="1" widget="monetary"
+                                       options="{'currency_field': 'currency_id'}"/>
+                            </div>
+                            <div class="o_abc_stat_revenue">
+                                Margin: <field name="avg_margin" readonly="1" widget="float" digits="[5,2]"/>%
+                            </div>
+                        </div>
+                        <div class="o_abc_stat_box o_abc_products">
+                            <div class="o_abc_stat_label">PRODUCTS</div>
+                            <div class="o_abc_stat_count">
+                                <field name="active_count" readonly="1"/> / <field name="total_count" readonly="1"/>
+                            </div>
+                            <div class="o_abc_stat_revenue">
+                                Active / Total ·
+                                <field name="dead_count" readonly="1"/> no sales
+                            </div>
+                        </div>
+                        <div class="o_abc_stat_box o_abc_pareto">
+                            <div class="o_abc_stat_label">PARETO CONCENTRATION</div>
+                            <div class="o_abc_stat_count">
+                                <field name="pareto_product_pct" readonly="1" widget="float" digits="[5,1]"/>%
+                            </div>
+                            <div class="o_abc_stat_revenue">
+                                <field name="count_a" readonly="1"/> products =
+                                <field name="threshold_a" readonly="1" widget="float" digits="[5,0]" class="oe_inline"/>% revenue
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ─── DRAFT MODE: setup card with quick presets ─── -->
+                    <div class="o_abc_setup" invisible="state == 'done'">
+                        <div class="alert alert-info o_abc_help" role="alert">
+                            <strong>Create New Analysis:</strong>
+                            Select a period and parameters, then click <b>Run Analysis</b>.
+                            Use the quick buttons below for common periods.
+                        </div>
+
+                        <div class="o_abc_presets">
+                            <span class="o_abc_preset_label">Quick Period:</span>
+                            <button name="action_period_this_month" type="object"
+                                    string="This Month" class="btn btn-outline-primary btn-sm"/>
+                            <button name="action_period_last_month" type="object"
+                                    string="Last Month" class="btn btn-outline-primary btn-sm"/>
+                            <button name="action_period_this_quarter" type="object"
+                                    string="This Quarter" class="btn btn-outline-primary btn-sm"/>
+                            <button name="action_period_this_year" type="object"
+                                    string="This Year" class="btn btn-outline-primary btn-sm"/>
+                            <button name="action_period_last_30" type="object"
+                                    string="Last 30 Days" class="btn btn-outline-primary btn-sm"/>
+                            <button name="action_period_last_7" type="object"
+                                    string="Last 7 Days" class="btn btn-outline-primary btn-sm"/>
+                        </div>
+                    </div>
+
+                    <group>
+                        <group string="Parameters">
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="categ_ids" widget="many2many_tags"
+                                   placeholder="All categories..."/>
+                            <field name="product_type"/>
+                            <field name="include_all_products"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Thresholds">
+                            <field name="threshold_a"/>
+                            <field name="threshold_b"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Tracking" invisible="state == 'draft'">
+                            <field name="create_uid" readonly="1" string="Created By"/>
+                            <field name="create_date" readonly="1" string="Created On"/>
+                        </group>
+                    </group>
+
+                    <!-- Big centered "Run" CTA in draft mode -->
+                    <div class="o_abc_run_cta" invisible="state == 'done'">
+                        <button name="action_compute" type="object"
+                                string="▶  Run Analysis"
+                                class="btn btn-primary btn-lg"/>
+                        <div class="o_abc_run_hint">
+                            <i class="fa fa-info-circle" title="Info"/> All sales data within the selected period will be analyzed.
+                        </div>
+                    </div>
+
+                    <!-- ─── TABS: Overall grid + 3 Categories ─── -->
+                    <notebook invisible="state == 'draft'">
+                        <!-- Tab 1: Full Grid (Excel View) -->
+                        <page string="Analysis Grid (Excel View)">
+                            <div class="alert alert-light o_abc_help" role="alert">
+                                <strong>Full grid:</strong>
+                                Every product shown with all three classifications side-by-side.
+                                Legend: <span class="badge text-bg-success">A</span> Top <field name="threshold_a" readonly="1" nolabel="1" class="oe_inline"/>% ·
+                                <span class="badge text-bg-warning">B</span> Next <field name="threshold_b_range" readonly="1" nolabel="1" class="oe_inline"/>% ·
+                                <span class="badge text-bg-danger">C</span> Bottom <field name="threshold_c_range" readonly="1" nolabel="1" class="oe_inline"/>%.
+                                Compare the three badges per row to spot mismatches (e.g. high revenue but low profit).
+                            </div>
+                            <field name="line_ids" nolabel="1" readonly="1">
+                                <list string="ABC Analysis Lines"
+                                      decoration-success="abc_class == 'A'"
+                                      decoration-warning="abc_class == 'B'"
+                                      decoration-danger="abc_class == 'C'"
+                                      class="o_abc_grid">
+                                    <field name="rank" string="#"/>
+                                    <field name="categ_id" string="Category"/>
+                                    <field name="product_id" string="Product"/>
+                                    <field name="total_qty" string="Qty Sold"/>
+                                    <field name="total_cost" string="Cost" optional="show"/>
+                                    <field name="total_revenue" string="Revenue"/>
+                                    <field name="gross_profit" string="Gross Profit"/>
+                                    <field name="margin_pct" string="Margin %"/>
+                                    <!-- ─── Step 1 · Revenue ─── -->
+                                    <field name="revenue_pct" string="Revenue Share %"/>
+                                    <field name="cum_revenue_pct" string="Cum. Revenue %" optional="show"/>
+                                    <field name="abc_class" string="Cat.1 Revenue"
+                                           widget="badge"
+                                           decoration-success="abc_class == 'A'"
+                                           decoration-warning="abc_class == 'B'"
+                                           decoration-danger="abc_class == 'C'"/>
+                                    <!-- ─── Step 2 · Profit ─── -->
+                                    <field name="margin_share_pct" string="Profit Share %"/>
+                                    <field name="cum_margin_in_rev_pct" string="Cum. Profit %" optional="show"/>
+                                    <field name="margin_abc_class" string="Cat.2 Profit"
+                                           widget="badge"
+                                           decoration-success="margin_abc_class == 'A'"
+                                           decoration-warning="margin_abc_class == 'B'"
+                                           decoration-danger="margin_abc_class == 'C'"/>
+                                    <!-- ─── Step 3 · Quantity ─── -->
+                                    <field name="qty_share_pct" string="Qty Share %"/>
+                                    <field name="cum_qty_in_rev_pct" string="Cum. Qty %" optional="show"/>
+                                    <field name="qty_abc_class" string="Cat.3 Qty"
+                                           widget="badge"
+                                           decoration-success="qty_abc_class == 'A'"
+                                           decoration-warning="qty_abc_class == 'B'"
+                                           decoration-danger="qty_abc_class == 'C'"/>
+                                    <!-- ─── Step 4 · Matrix / Recommendation ─── -->
+                                    <field name="matrix_class" string="Overall Class" optional="show"/>
+                                    <field name="matrix_label" string="Name" optional="hide"/>
+                                    <field name="recommendation" string="Action" optional="hide"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- Tab 2: Category 1 - Revenue ABC -->
+                        <page string="Category 1 · Revenue" class="o_abc_tab_cat1">
+                            <div class="alert alert-primary o_abc_help" role="alert">
+                                <strong>Category 1 · Revenue classification:</strong>
+                                Products are sorted by <b>total revenue</b> (Qty × Sale Price) and assigned a class by cumulative share.
+                                <br/>
+                                <b>A</b> = products contributing the first <field name="threshold_a" readonly="1" class="oe_inline" nolabel="1"/>% of revenue — your <b>main revenue source</b>, always keep in stock.
+                                <b>B</b> = next products up to <field name="threshold_b" readonly="1" class="oe_inline" nolabel="1"/>% — mid performers, standard stocking.
+                                <b>C</b> = remaining — low revenue contribution, minimal stock.
+                            </div>
+                            <div class="o_abc_cat_summary">
+                                <div class="o_abc_stat_box o_abc_class_a">
+                                    <div class="o_abc_stat_label">A · Top Revenue (<field name="threshold_a" readonly="1" nolabel="1" class="oe_inline"/>%)</div>
+                                    <div class="o_abc_stat_count"><field name="count_a" readonly="1"/> products</div>
+                                    <div class="o_abc_stat_revenue">
+                                        <field name="revenue_a" readonly="1" widget="monetary"
+                                               options="{'currency_field': 'currency_id'}"/>
+                                    </div>
+                                </div>
+                                <div class="o_abc_stat_box o_abc_class_b">
+                                    <div class="o_abc_stat_label">B · Mid Revenue (<field name="threshold_b_range" readonly="1" nolabel="1" class="oe_inline"/>%)</div>
+                                    <div class="o_abc_stat_count"><field name="count_b" readonly="1"/> products</div>
+                                    <div class="o_abc_stat_revenue">
+                                        <field name="revenue_b" readonly="1" widget="monetary"
+                                               options="{'currency_field': 'currency_id'}"/>
+                                    </div>
+                                </div>
+                                <div class="o_abc_stat_box o_abc_class_c">
+                                    <div class="o_abc_stat_label">C · Low Revenue (<field name="threshold_c_range" readonly="1" nolabel="1" class="oe_inline"/>%)</div>
+                                    <div class="o_abc_stat_count"><field name="count_c" readonly="1"/> products</div>
+                                    <div class="o_abc_stat_revenue">
+                                        <field name="revenue_c" readonly="1" widget="monetary"
+                                               options="{'currency_field': 'currency_id'}"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <field name="line_ids" nolabel="1" readonly="1">
+                                <list string="Category 1 - Revenue"
+                                      decoration-success="abc_class == 'A'"
+                                      decoration-warning="abc_class == 'B'"
+                                      decoration-danger="abc_class == 'C'"
+                                      class="o_abc_grid" default_order="rank asc">
+                                    <field name="rank" string="#"/>
+                                    <field name="abc_class" string="Class" widget="badge"
+                                           decoration-success="abc_class == 'A'"
+                                           decoration-warning="abc_class == 'B'"
+                                           decoration-danger="abc_class == 'C'"/>
+                                    <field name="product_id" string="Product"/>
+                                    <field name="categ_id" string="Category" optional="show"/>
+                                    <field name="order_count" string="# Orders"/>
+                                    <field name="total_qty" string="Qty Sold"/>
+                                    <field name="total_revenue" string="Revenue" widget="monetary"
+                                           options="{'currency_field': 'currency_id'}"/>
+                                    <field name="revenue_pct" string="% Revenue"/>
+                                    <field name="cum_revenue_pct" string="Cumulative %"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- Tab 3: Category 2 - Profit ABC -->
+                        <page string="Category 2 · Profit" class="o_abc_tab_cat2">
+                            <div class="alert alert-success o_abc_help" role="alert">
+                                <strong>Category 2 · Profit classification:</strong>
+                                Products are sorted by <b>gross profit</b> (Revenue − Cost).
+                                Reveals which items actually drive the bottom line — high-revenue products may have low margin.
+                                <br/>
+                                <b>A</b> = top profit contributors (<field name="threshold_a" readonly="1" nolabel="1" class="oe_inline"/>%) — cash generators, protect margin.
+                                <b>B</b> = medium profit (next <field name="threshold_b_range" readonly="1" nolabel="1" class="oe_inline"/>%).
+                                <b>C</b> = low/negative profit — may be loss-leaders, renegotiate cost or raise price.
+                            </div>
+                            <div class="o_abc_cat_summary">
+                                <div class="o_abc_stat_box o_abc_class_a">
+                                    <div class="o_abc_stat_label">A · Top Profit (<field name="threshold_a" readonly="1" nolabel="1" class="oe_inline"/>%)</div>
+                                    <div class="o_abc_stat_count"><field name="count_margin_a" readonly="1"/> products</div>
+                                    <div class="o_abc_stat_revenue">
+                                        <field name="profit_a" readonly="1" widget="monetary"
+                                               options="{'currency_field': 'currency_id'}"/>
+                                    </div>
+                                </div>
+                                <div class="o_abc_stat_box o_abc_class_b">
+                                    <div class="o_abc_stat_label">B · Mid Profit (<field name="threshold_b_range" readonly="1" nolabel="1" class="oe_inline"/>%)</div>
+                                    <div class="o_abc_stat_count"><field name="count_margin_b" readonly="1"/> products</div>
+                                    <div class="o_abc_stat_revenue">
+                                        <field name="profit_b" readonly="1" widget="monetary"
+                                               options="{'currency_field': 'currency_id'}"/>
+                                    </div>
+                                </div>
+                                <div class="o_abc_stat_box o_abc_class_c">
+                                    <div class="o_abc_stat_label">C · Low Profit (<field name="threshold_c_range" readonly="1" nolabel="1" class="oe_inline"/>%)</div>
+                                    <div class="o_abc_stat_count"><field name="count_margin_c" readonly="1"/> products</div>
+                                    <div class="o_abc_stat_revenue">
+                                        <field name="profit_c" readonly="1" widget="monetary"
+                                               options="{'currency_field': 'currency_id'}"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <field name="line_ids" nolabel="1" readonly="1">
+                                <list string="Category 2 - Profit"
+                                      decoration-success="margin_abc_class == 'A'"
+                                      decoration-warning="margin_abc_class == 'B'"
+                                      decoration-danger="margin_abc_class == 'C'"
+                                      class="o_abc_grid"
+                                      default_order="margin_abc_class asc, margin_rank asc">
+                                    <field name="margin_rank" string="#"/>
+                                    <field name="margin_abc_class" string="Class" widget="badge"
+                                           decoration-success="margin_abc_class == 'A'"
+                                           decoration-warning="margin_abc_class == 'B'"
+                                           decoration-danger="margin_abc_class == 'C'"/>
+                                    <field name="product_id" string="Product"/>
+                                    <field name="categ_id" string="Category" optional="show"/>
+                                    <field name="total_revenue" string="Revenue" widget="monetary"
+                                           options="{'currency_field': 'currency_id'}"/>
+                                    <field name="total_cost" string="Cost" widget="monetary"
+                                           options="{'currency_field': 'currency_id'}"/>
+                                    <field name="gross_profit" string="Gross Profit" widget="monetary"
+                                           options="{'currency_field': 'currency_id'}"/>
+                                    <field name="margin_pct" string="Margin %"/>
+                                    <field name="cum_margin_pct" string="Cumulative %"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- Tab 4: Category 3 - Quantity ABC -->
+                        <page string="Category 3 · Quantity" class="o_abc_tab_cat3">
+                            <div class="alert alert-warning o_abc_help" role="alert">
+                                <strong>Category 3 · Quantity classification:</strong>
+                                Products are sorted by <b>units sold</b> regardless of price.
+                                Use this for <b>purchasing, warehousing and logistics</b> planning — high-qty items need reliable supply and shelf space.
+                                <br/>
+                                <b>A</b> = fast-movers (<field name="threshold_a" readonly="1" nolabel="1" class="oe_inline"/>% of units) — never run out.
+                                <b>B</b> = mid-movers (<field name="threshold_b_range" readonly="1" nolabel="1" class="oe_inline"/>%).
+                                <b>C</b> = slow-movers — order on demand.
+                            </div>
+                            <div class="o_abc_cat_summary">
+                                <div class="o_abc_stat_box o_abc_class_a">
+                                    <div class="o_abc_stat_label">A · High Volume (<field name="threshold_a" readonly="1" nolabel="1" class="oe_inline"/>%)</div>
+                                    <div class="o_abc_stat_count"><field name="count_qty_a" readonly="1"/> products</div>
+                                    <div class="o_abc_stat_revenue">
+                                        <field name="qty_a" readonly="1" widget="float" digits="[16,0]"/> units
+                                    </div>
+                                </div>
+                                <div class="o_abc_stat_box o_abc_class_b">
+                                    <div class="o_abc_stat_label">B · Mid Volume (<field name="threshold_b_range" readonly="1" nolabel="1" class="oe_inline"/>%)</div>
+                                    <div class="o_abc_stat_count"><field name="count_qty_b" readonly="1"/> products</div>
+                                    <div class="o_abc_stat_revenue">
+                                        <field name="qty_b" readonly="1" widget="float" digits="[16,0]"/> units
+                                    </div>
+                                </div>
+                                <div class="o_abc_stat_box o_abc_class_c">
+                                    <div class="o_abc_stat_label">C · Low Volume (<field name="threshold_c_range" readonly="1" nolabel="1" class="oe_inline"/>%)</div>
+                                    <div class="o_abc_stat_count"><field name="count_qty_c" readonly="1"/> products</div>
+                                    <div class="o_abc_stat_revenue">
+                                        <field name="qty_c" readonly="1" widget="float" digits="[16,0]"/> units
+                                    </div>
+                                </div>
+                            </div>
+                            <field name="line_ids" nolabel="1" readonly="1">
+                                <list string="Category 3 - Quantity"
+                                      decoration-success="qty_abc_class == 'A'"
+                                      decoration-warning="qty_abc_class == 'B'"
+                                      decoration-danger="qty_abc_class == 'C'"
+                                      class="o_abc_grid"
+                                      default_order="qty_abc_class asc, qty_rank asc">
+                                    <field name="qty_rank" string="#"/>
+                                    <field name="qty_abc_class" string="Class" widget="badge"
+                                           decoration-success="qty_abc_class == 'A'"
+                                           decoration-warning="qty_abc_class == 'B'"
+                                           decoration-danger="qty_abc_class == 'C'"/>
+                                    <field name="product_id" string="Product"/>
+                                    <field name="categ_id" string="Category" optional="show"/>
+                                    <field name="uom_id" string="Unit" optional="show"/>
+                                    <field name="order_count" string="# Orders"/>
+                                    <field name="total_qty" string="Qty Sold"/>
+                                    <field name="cum_qty_pct" string="Cumulative %"/>
+                                    <field name="total_revenue" string="Revenue" widget="monetary"
+                                           options="{'currency_field': 'currency_id'}"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- Tab 5: Matrix / Recommendations -->
+                        <page string="Matrix · Actions" class="o_abc_tab_matrix">
+                            <div class="alert alert-secondary o_abc_help" role="alert">
+                                <strong>Matrix interpretation (Revenue · Profit · Quantity):</strong>
+                                Each letter represents the class in the corresponding category — e.g. <code>AAC</code> = Revenue A, Profit A, Quantity C.
+                                <br/>
+                                <div class="o_abc_matrix_legend">
+                                    <div><span class="badge text-bg-success">AAA</span> <b>Star</b> — top in all 3. Protect stock, premium placement.</div>
+                                    <div><span class="badge text-bg-success">AAB</span> <b>Premium</b> — high revenue &amp; profit, moderate qty. Maintain availability.</div>
+                                    <div><span class="badge text-bg-success">AAC</span> <b>High-Value Low-Qty</b> — expensive/B2B item. <i>Consider the low quantity</i>: ensure no stock-out for few but critical sales.</div>
+                                    <div><span class="badge text-bg-success">ABA</span> <b>Popular Low-Margin</b> — high revenue &amp; volume, thin profit. Renegotiate cost or raise price.</div>
+                                    <div><span class="badge text-bg-success">ACA</span> <b>Commodity</b> — high revenue from volume, poor margin. Check profitability.</div>
+                                    <div><span class="badge text-bg-success">ACC</span> <b>Revenue at Risk</b> — sales without profit. Re-evaluate cost structure urgently.</div>
+                                    <div><span class="badge text-bg-warning">BAA</span> <b>Profit Leader</b> — high profit &amp; volume, mid revenue. Scale marketing to grow revenue.</div>
+                                    <div><span class="badge text-bg-warning">BAB</span> <b>Hidden Gem</b> — strong profit, undersold. Promote more.</div>
+                                    <div><span class="badge text-bg-warning">BBB</span> <b>Standard</b> — balanced mid-tier. Keep as assortment.</div>
+                                    <div><span class="badge text-bg-warning">CAA</span> <b>Rising Star</b> — high profit &amp; volume, low revenue (cheap popular item). Bundle or upsell.</div>
+                                    <div><span class="badge text-bg-danger">CBC</span> / <span class="badge text-bg-danger">CCB</span> <b>Long Tail</b> — minimal stock.</div>
+                                    <div><span class="badge text-bg-danger">CCC</span> <b>Dead Stock</b> — low on everything. Candidate for clearance / discontinuation.</div>
+                                </div>
+                                <em>Rule of thumb:</em> always look at all three letters before acting — a product can be an "A" on revenue but burning cash on cost.
+                            </div>
+                            <div class="alert alert-light small" role="alert">
+                                <i class="fa fa-hand-pointer-o" title="Click"/> <b>Qatorni bosing</b> — maҳsulotning toʻliq <i>Ma'no</i> va <i>Aniq tavsiyalar</i> ro'yxatini ochish uchun.
+                            </div>
+                            <field name="line_ids" nolabel="1" readonly="1">
+                                <list string="Matrix Recommendations"
+                                      class="o_abc_grid o_abc_grid_compact"
+                                      default_order="matrix_class asc, rank asc">
+                                    <field name="rank" string="#"/>
+                                    <field name="product_id" string="Product"/>
+                                    <field name="abc_class" string="Rev" widget="badge"
+                                           decoration-success="abc_class == 'A'"
+                                           decoration-warning="abc_class == 'B'"
+                                           decoration-danger="abc_class == 'C'"/>
+                                    <field name="margin_abc_class" string="Profit" widget="badge"
+                                           decoration-success="margin_abc_class == 'A'"
+                                           decoration-warning="margin_abc_class == 'B'"
+                                           decoration-danger="margin_abc_class == 'C'"/>
+                                    <field name="qty_abc_class" string="Qty" widget="badge"
+                                           decoration-success="qty_abc_class == 'A'"
+                                           decoration-warning="qty_abc_class == 'B'"
+                                           decoration-danger="qty_abc_class == 'C'"/>
+                                    <field name="matrix_class" string="Kod"/>
+                                    <field name="matrix_label" string="Nomlanishi"/>
+                                    <field name="department" string="Mas'ul bo'lim"
+                                           class="o_abc_truncate"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ─── ABC Analysis List View ─── -->
+    <record id="abc_analysis_list_view" model="ir.ui.view">
+        <field name="name">abc.analysis.list</field>
+        <field name="model">abc.analysis</field>
+        <field name="arch" type="xml">
+            <list string="ABC Analyses"
+                  decoration-muted="state == 'draft'">
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="count_a" string="A Products"/>
+                <field name="count_b" string="B Products"/>
+                <field name="count_c" string="C Products"/>
+                <field name="total_revenue" widget="monetary"
+                       options="{'currency_field': 'currency_id'}"/>
+                <field name="total_profit" widget="monetary"
+                       options="{'currency_field': 'currency_id'}" optional="show"/>
+                <field name="avg_margin" string="Margin %" optional="show"/>
+                <field name="create_uid" string="Created By" widget="many2one_avatar_user"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'"
+                       decoration-info="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ─── ABC Analysis Line FORM (opens on row click, shows full details) ─── -->
+    <record id="abc_analysis_line_form_view" model="ir.ui.view">
+        <field name="name">abc.analysis.line.form</field>
+        <field name="model">abc.analysis.line</field>
+        <field name="arch" type="xml">
+            <form string="Product Analysis Detail" create="0" edit="0">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="product_id" readonly="1"/>
+                        </h1>
+                        <h3 class="text-muted" invisible="not matrix_label">
+                            <field name="matrix_class" readonly="1" class="oe_inline"/> ·
+                            <field name="matrix_label" readonly="1" class="oe_inline"/>
+                        </h3>
+                    </div>
+
+                    <group>
+                        <group string="Classification">
+                            <label for="abc_class" string="Classes"/>
+                            <div>
+                                <field name="abc_class" readonly="1" widget="badge"
+                                       decoration-success="abc_class == 'A'"
+                                       decoration-warning="abc_class == 'B'"
+                                       decoration-danger="abc_class == 'C'"
+                                       class="oe_inline"/>
+                                Revenue ·
+                                <field name="margin_abc_class" readonly="1" widget="badge"
+                                       decoration-success="margin_abc_class == 'A'"
+                                       decoration-warning="margin_abc_class == 'B'"
+                                       decoration-danger="margin_abc_class == 'C'"
+                                       class="oe_inline"/>
+                                Profit ·
+                                <field name="qty_abc_class" readonly="1" widget="badge"
+                                       decoration-success="qty_abc_class == 'A'"
+                                       decoration-warning="qty_abc_class == 'B'"
+                                       decoration-danger="qty_abc_class == 'C'"
+                                       class="oe_inline"/>
+                                Quantity
+                            </div>
+                            <field name="categ_id" readonly="1"/>
+                            <field name="department" string="Mas'ul bo'lim" readonly="1"/>
+                        </group>
+                        <group string="Metrics">
+                            <field name="total_qty" readonly="1"/>
+                            <field name="total_revenue" readonly="1" widget="monetary"
+                                   options="{'currency_field': 'currency_id'}"/>
+                            <field name="total_cost" readonly="1" widget="monetary"
+                                   options="{'currency_field': 'currency_id'}"/>
+                            <field name="gross_profit" readonly="1" widget="monetary"
+                                   options="{'currency_field': 'currency_id'}"/>
+                            <field name="margin_pct" readonly="1"/>
+                            <field name="order_count" readonly="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <group string="Ma'no" invisible="not meaning">
+                        <field name="meaning" nolabel="1" readonly="1" widget="text"/>
+                    </group>
+
+                    <group string="Aniq tavsiyalar" invisible="not detailed_actions">
+                        <field name="detailed_actions" nolabel="1" readonly="1" widget="text"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ─── ABC Analysis Line standalone list ─── -->
+    <record id="abc_analysis_line_list_view" model="ir.ui.view">
+        <field name="name">abc.analysis.line.list</field>
+        <field name="model">abc.analysis.line</field>
+        <field name="arch" type="xml">
+            <list string="ABC Analysis Lines"
+                  decoration-success="abc_class == 'A'"
+                  decoration-warning="abc_class == 'B'"
+                  decoration-danger="abc_class == 'C'"
+                  class="o_abc_grid">
+                <field name="rank" string="#" optional="show"/>
+                <field name="abc_class" string="Class"
+                       widget="badge"
+                       decoration-success="abc_class == 'A'"
+                       decoration-warning="abc_class == 'B'"
+                       decoration-danger="abc_class == 'C'"/>
+                <field name="product_code" string="Ref" optional="show"/>
+                <field name="product_id" string="Product"/>
+                <field name="categ_id" string="Category" optional="show"/>
+                <field name="uom_id" string="Unit" optional="hide"/>
+                <field name="order_count" string="# Orders"/>
+                <field name="total_qty" string="Qty Sold" widget="float" digits="[16,2]"/>
+                <field name="total_cost" string="Cost" widget="monetary" optional="hide"/>
+                <field name="total_revenue" string="Revenue" widget="monetary"/>
+                <field name="gross_profit" string="Profit" widget="monetary" optional="show"/>
+                <field name="margin_pct" string="Margin %" widget="float" digits="[5,1]" optional="show"/>
+                <field name="revenue_pct" string="% Revenue" widget="float" digits="[5,2]"/>
+                <field name="cum_revenue_pct" string="Cum. Revenue %" widget="float" digits="[5,2]"/>
+                <field name="margin_share_pct" string="% Margin" widget="float" digits="[5,2]" optional="hide"/>
+                <field name="cum_margin_pct" string="Cum. Margin %" widget="float" digits="[5,2]" optional="hide"/>
+                <field name="qty_share_pct" string="% Qty" widget="float" digits="[5,2]" optional="hide"/>
+                <field name="cum_qty_pct" string="Cum. Qty %" widget="float" digits="[5,2]" optional="hide"/>
+                <field name="margin_abc_class" string="Profit Cls" widget="badge" optional="hide"/>
+                <field name="qty_abc_class" string="Qty Cls" widget="badge" optional="hide"/>
+                <field name="matrix_class" string="Matrix" optional="show"/>
+                <field name="recommendation_code" string="Action Type" optional="show"/>
+                <field name="analysis_id" string="Analysis" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="abc_analysis_line_pivot_view" model="ir.ui.view">
+        <field name="name">abc.analysis.line.pivot</field>
+        <field name="model">abc.analysis.line</field>
+        <field name="arch" type="xml">
+            <pivot string="ABC Analysis">
+                <field name="abc_class" type="row"/>
+                <field name="categ_id" type="row"/>
+                <field name="total_revenue" type="measure"/>
+                <field name="gross_profit" type="measure"/>
+                <field name="total_qty" type="measure"/>
+                <field name="order_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="abc_analysis_line_graph_view" model="ir.ui.view">
+        <field name="name">abc.analysis.line.graph</field>
+        <field name="model">abc.analysis.line</field>
+        <field name="arch" type="xml">
+            <graph string="ABC Analysis" type="bar">
+                <field name="abc_class" type="row"/>
+                <field name="total_revenue" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- ─── Search Views ─── -->
+    <record id="abc_analysis_search_view" model="ir.ui.view">
+        <field name="name">abc.analysis.search</field>
+        <field name="model">abc.analysis</field>
+        <field name="arch" type="xml">
+            <search string="Search ABC Analyses">
+                <field name="name"/>
+                <field name="categ_ids"/>
+                <filter string="My Analyses" name="my_analysis" domain="[('create_uid','=',uid)]"/>
+                <separator/>
+                <filter string="Computed" name="done" domain="[('state','=','done')]"/>
+                <filter string="Draft" name="draft" domain="[('state','=','draft')]"/>
+                <separator/>
+                <filter string="This Year" name="this_year"
+                        domain="[('date_from','&gt;=', (context_today()).strftime('%Y-01-01'))]"/>
+                <group>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Created By" name="group_creator" context="{'group_by': 'create_uid'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="abc_analysis_line_search_view" model="ir.ui.view">
+        <field name="name">abc.analysis.line.search</field>
+        <field name="model">abc.analysis.line</field>
+        <field name="arch" type="xml">
+            <search string="Search Lines">
+                <field name="product_id"/>
+                <field name="categ_id"/>
+                <filter string="Revenue A (Top)" name="rev_a" domain="[('abc_class','=','A')]"/>
+                <filter string="Revenue B (Mid)" name="rev_b" domain="[('abc_class','=','B')]"/>
+                <filter string="Revenue C (Low)" name="rev_c" domain="[('abc_class','=','C')]"/>
+                <separator/>
+                <filter string="Profit A" name="profit_a" domain="[('margin_abc_class','=','A')]"/>
+                <filter string="Profit C" name="profit_c" domain="[('margin_abc_class','=','C')]"/>
+                <separator/>
+                <filter string="High Volume (Qty A)" name="qty_a" domain="[('qty_abc_class','=','A')]"/>
+                <separator/>
+                <filter string="Star Products (AAA)" name="matrix_aaa" domain="[('matrix_class','=','AAA')]"/>
+                <filter string="Dead Stock (CCC)" name="matrix_ccc" domain="[('matrix_class','=','CCC')]"/>
+                <filter string="Hidden Gems" name="hidden_gems"
+                        domain="[('matrix_class','in',['BAA','BAB','CAA','CAB'])]"/>
+                <filter string="No Sales" name="no_sales" domain="[('total_qty','=',0)]"/>
+                <group>
+                    <filter string="Revenue Class" name="group_rev_class"
+                            context="{'group_by': 'abc_class'}"/>
+                    <filter string="Profit Class" name="group_mar_class"
+                            context="{'group_by': 'margin_abc_class'}"/>
+                    <filter string="Quantity Class" name="group_qty_class"
+                            context="{'group_by': 'qty_abc_class'}"/>
+                    <filter string="Matrix" name="group_matrix"
+                            context="{'group_by': 'matrix_class'}"/>
+                    <filter string="Recommendation" name="group_reco"
+                            context="{'group_by': 'recommendation_code'}"/>
+                    <filter string="Category" name="group_categ"
+                            context="{'group_by': 'categ_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ─── Actions ─── -->
+    <record id="action_abc_analysis" model="ir.actions.act_window">
+        <field name="name">ABC Analysis</field>
+        <field name="res_model">abc.analysis</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="abc_analysis_search_view"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No ABC analysis yet
+            </p>
+            <p>
+                Click <strong>New</strong> to start your first ABC Analysis.
+                ABC analysis classifies products by revenue, profit and quantity.
+            </p>
+        </field>
+    </record>
+
+    <!-- Products with their latest ABC class (from last analysis) -->
+    <record id="action_abc_analysis_lines" model="ir.actions.act_window">
+        <field name="name">Products by Class</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <!-- Strict filter: exclude both NULL and empty-string abc_last_matrix
+             so the "None (N)" group (un-analyzed products) never appears. -->
+        <field name="domain">[('abc_last_matrix', 'not in', [False, ''])]</field>
+        <!-- Explicitly target the product search view.
+             Previously this action pointed to abc.analysis.line, and Odoo
+             may have cached the old search_view_id → "Unknown field product_id".
+             Setting it explicitly overrides any stale value. -->
+        <field name="search_view_id" ref="product.product_template_search_view"/>
+        <field name="context">{
+            'search_default_group_abc_matrix': 1,
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No products have been classified yet
+            </p>
+            <p>
+                Run an ABC analysis to classify products.
+                Each product shows its latest 3-letter matrix class, responsible team and recommended actions.
+            </p>
+        </field>
+    </record>
+
+</odoo>
